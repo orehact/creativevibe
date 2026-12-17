@@ -52,6 +52,8 @@
       if (nextDay) set('[data-pilot-nextday]', nextDay);
       set('[data-pilot-next]', peso(p.nextPrice));
     }
+    // Current Pilot price for other scripts (the quote builder on the home page reads it).
+    window.vibePilotPrice = () => (hasNext && Date.now() >= end ? +p.nextPrice : +p.price) || 0;
     const apply = () => {
       const after = hasNext && Date.now() >= end;
       const now = after ? +p.nextPrice : +p.price;
@@ -65,7 +67,7 @@
       const pad = n => String(n).padStart(2, '0');
       const tick = () => {
         const left = end - Date.now();
-        if (left <= 0) { clearInterval(timer); apply(); return; }
+        if (left <= 0) { clearInterval(timer); apply(); document.dispatchEvent(new Event('vibe:pilotprice')); return; }
         const s = Math.floor(left / 1000);
         const dd = pad(Math.floor(s / 86400)), hh = pad(Math.floor(s / 3600) % 24), mm = pad(Math.floor(s / 60) % 60), ss = pad(s % 60);
         // d/h/m/s: compact chips ("45d 08h"); dd/hh/mm/ss: bare two-digit tiles (bottom card on the home page)

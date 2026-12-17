@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217a">
+<link rel="stylesheet" href="styles.css?v=20261217b">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <p><b>Pilot Ad <span data-pilot-price>₱1,799</span></b>
     <span class="pbdead" data-pilot-before><span class="dot" aria-hidden="true"> · </span><span class="pbl" aria-hidden="true">Price goes to <span data-pilot-next>₱2,199</span> after <span data-pilot-endshort>January 31</span></span><span class="pbs" aria-hidden="true">From <span data-pilot-nextday>February 1</span>: <span data-pilot-next>₱2,199</span></span><span class="cd" data-pilot-countdown aria-hidden="true" hidden><span data-u="d"></span> <span data-u="h"></span> <span data-u="m"></span><span class="cds"> <span data-u="s"></span></span></span><span class="sr"> until <span data-pilot-endlong>January 31, 2027</span>, <span data-pilot-endtime>11:59 PM</span> Philippine time. From <span data-pilot-nextday>February 1</span>: <span data-pilot-next>₱2,199</span>.</span></span>
     <span class="pbplain" data-pilot-after hidden><span class="dot"> · </span>30s ad with voice-over<span class="dot"> · </span><span class="pbday">ready in 2–3 business days</span></span></p>
-  <a class="btn blue" href="#quote">Get a pilot ad</a>
+  <a class="btn blue" href="#quote" data-quote="pilot">Get a pilot ad</a>
 </aside>
 
 <header class="hero band" id="top">
@@ -40,7 +40,7 @@
     <h1>Scroll-stopping video ads for your small business</h1>
     <p class="lead">Your product photos, turned into short video ads with Bisaya, Taglish or English voice-overs.</p>
     <div class="cta">
-      <a class="btn blue" href="#quote"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a>
+      <a class="btn blue" href="#quote" data-quote="pilot"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a>
       <a class="btn ghost" href="#pricing">See pricing</a>
     </div>
     <div class="facts">
@@ -125,7 +125,7 @@
       </figure>
     </div>
     <p class="small bacap" id="baCap"></p>
-    <div class="cta" style="margin-top:24px"><a class="btn blue" href="#quote"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a></div>
+    <div class="cta" style="margin-top:24px"><a class="btn blue" href="#quote" data-quote="pilot"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a></div>
   </div>
 </section>
 
@@ -149,7 +149,7 @@
       <div class="eyebrow">How it works</div>
       <h2>From product photo to posted ad</h2>
       <p class="lead">No AI skills or equipment needed. You send the product, we handle the rest.</p>
-      <div class="cta"><a class="btn blue" href="#quote"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a></div>
+      <div class="cta"><a class="btn blue" href="#quote" data-quote="pilot"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a></div>
     </div>
 
     <div class="rows">
@@ -245,7 +245,7 @@
       </div>
     </div>
     <p class="honest">We don't promise sales or views. We make a clear, good-looking ad.</p>
-    <div class="cta" style="margin-top:20px"><a class="btn blue" href="#quote">Get a pilot ad</a></div>
+    <div class="cta" style="margin-top:20px"><a class="btn blue" href="#quote" data-quote="pilot">Get a pilot ad</a></div>
   </div>
 </section>
 
@@ -268,7 +268,7 @@
           <li>One consolidated revision</li>
           <li>The full Pilot price counts toward a Vibe Pack bought within 30 days</li>
         </ul>
-        <a class="btn blue" href="#quote">Get a pilot ad</a>
+        <a class="btn blue" href="#quote" data-quote="pilot">Get a pilot ad</a>
       </div>
       <div class="card plan">
         <span class="tag">For regulars</span>
@@ -281,7 +281,7 @@
           <li>Priority queue, member prices locked for the year</li>
           <li>No auto-renewal: we remind you 30 days before it ends</li>
         </ul>
-        <a class="btn" href="#quote">Join the Club</a>
+        <a class="btn" href="#quote" data-quote="regular">Join the Club</a>
       </div>
       <div class="card plan">
         <span class="tag">Video + website</span>
@@ -294,7 +294,7 @@
           <li>Meta Pixel set up and a first-year .com domain</li>
           <li>Optional care plan ₱999/month</li>
         </ul>
-        <a class="btn" href="#quote">Ask about the bundle</a>
+        <a class="btn" href="#quote" data-quote="regular">Ask about the bundle</a>
       </div>
     </div>
 
@@ -320,7 +320,7 @@
     <div class="stat dark">
       <div class="big">₱0</div>
       <p style="color:#d6d6e0">Monthly fees required. Pay per video, or buy a pack whose paid credits never expire.</p>
-      <a class="btn" href="#quote">Build your quote</a>
+      <a class="btn" href="#quote" data-quote="regular">Build your quote</a>
     </div>
   </div>
 </section>
@@ -344,13 +344,26 @@
     <div class="qgrid">
       <div class="card">
         <form id="brief" autocomplete="on">
-          <label for="dur">Video length
+          <fieldset class="qmode">
+            <legend>What would you like?</legend>
+            <div class="seg">
+              <input type="radio" name="qmode" id="modePilot" value="pilot" checked>
+              <label for="modePilot"><b>Pilot Ad</b><span>first-time clients</span></label>
+              <input type="radio" name="qmode" id="modeReg" value="regular">
+              <label for="modeReg"><b>Regular videos</b><span>any length or style</span></label>
+            </div>
+          </fieldset>
+          <div class="qsum" data-qpilot>
+            <b>1 × 30-second product ad</b>
+            <span>UGC-style, cinematic and CGI videos are quoted separately: choose Regular videos for those.</span>
+          </div>
+          <label for="dur" data-qreg hidden>Video length
             <select id="dur">
               <option value="30">30 seconds</option>
               <option value="60">60 seconds</option>
             </select>
           </label>
-          <label for="style">Style
+          <label for="style" data-qreg hidden>Style
             <select id="style">
               <option value="1">Product ad</option>
               <option value="1.3">UGC-style</option>
@@ -358,7 +371,7 @@
               <option value="2">CGI</option>
             </select>
           </label>
-          <label for="qty">How many videos
+          <label for="qty" data-qreg hidden>How many videos
             <input id="qty" type="number" min="1" max="50" value="3" inputmode="numeric">
           </label>
           <label for="lang">Language
@@ -368,9 +381,9 @@
               <option>English</option>
             </select>
           </label>
-          <div class="chk"><input id="voice" type="checkbox" checked><label for="voice">AI voice-over (+₱299 per video)</label></div>
-          <div class="chk"><input id="cut" type="checkbox"><label for="cut">Add a 15-second cut-down (+₱699 per video)</label></div>
-          <div class="chk"><input id="member" type="checkbox"><label for="member">I'm a Vibe Club member</label></div>
+          <div class="chk"><input id="voice" type="checkbox" checked><label for="voice" id="voiceLbl">AI voice-over (+₱299 per video)</label></div>
+          <div class="chk"><input id="cut" type="checkbox"><label for="cut" id="cutLbl">Add a 15-second cut-down (+₱699 per video)</label></div>
+          <div class="chk" data-qreg hidden><input id="member" type="checkbox"><label for="member">I'm a Vibe Club member</label></div>
           <label for="biz">Business name
             <input id="biz" type="text" placeholder="e.g. Kape sa Divisoria">
           </label>
@@ -521,8 +534,8 @@
         </div>
         <p class="sr">The Pilot price changes to <span data-pilot-next>₱2,199</span> on <span data-pilot-nextday>February 1</span>, Philippine time.</p>
       </div>
-      <a class="btn blue endbtn" href="#quote"><span>Get a pilot ad for <span data-pilot-price>₱1,799</span></span></a>
-      <p class="endalt"><a href="#quote">Build your full quote</a><a href="#book" data-book hidden>Book a free call</a><a href="tel:+639368404498">Call 0936 840 4498</a><a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a></p>
+      <a class="btn blue endbtn" href="#quote" data-quote="pilot"><span>Get a pilot ad for <span data-pilot-price>₱1,799</span></span></a>
+      <p class="endalt"><a href="#quote" data-quote="regular">Build your full quote</a><a href="#book" data-book hidden>Book a free call</a><a href="tel:+639368404498">Call 0936 840 4498</a><a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a></p>
       <p class="endfine"><span data-pilot-before>Pilot Ads paid by <span data-pilot-endlong>January 31, 2027</span>, <span data-pilot-endtime>11:59 PM</span> PH time are <span data-pilot-price>₱1,799</span>. From <span data-pilot-nextday>February 1</span>: <span data-pilot-next>₱2,199</span>. </span>The full Pilot price counts toward a Vibe Pack bought within 30 days. One consolidated revision included. We don't promise sales or views.</p>
     </div>
   </div>
@@ -543,8 +556,8 @@
   </div>
 </footer>
 
-<script src="content.js?v=20261217a"></script>
-<script src="render.js?v=20261217a"></script>
+<script src="content.js?v=20261217b"></script>
+<script src="render.js?v=20261217b"></script>
 <script>
 {
   const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
@@ -578,8 +591,58 @@
   const unitMap = {30: 1, 60: 2};
   const rateFor = d => rates.find(r => r.d.startsWith(d + ' '));
   let lastText = '';
+  // Pilot Ad mode: one 30s product ad, voice-over included, price from content.js → pilot
+  // (render.js switches it to nextPrice at endsAt). Regular mode is the rate-card builder.
+  const pilotPrice = () => window.vibePilotPrice ? window.vibePilotPrice() : +((window.VIBE_CONTENT || {}).pilot || {}).price || 0;
+  const isPilot = () => $('modePilot').checked;
+  // Each mode keeps its own voice-over and cut-down choices; both start as today's defaults.
+  const keep = {pilot: {cut: false}, regular: {cut: false, voice: true}};
+  let shown = null;
+
+  function setMode(pilot) {
+    if (pilot !== isPilot()) {
+      $(pilot ? 'modePilot' : 'modeReg').checked = true;
+    }
+    const mode = pilot ? 'pilot' : 'regular';
+    const v = $('voice'), c = $('cut');
+    if (shown && shown !== mode) {
+      keep[shown].cut = c.checked;
+      if (shown === 'regular') keep.regular.voice = v.checked;
+      c.checked = keep[mode].cut;
+      if (mode === 'regular') v.checked = keep.regular.voice;
+    }
+    shown = mode;
+    document.querySelectorAll('[data-qreg]').forEach(el => { el.hidden = pilot; });
+    document.querySelectorAll('[data-qpilot]').forEach(el => { el.hidden = !pilot; });
+    if (pilot) v.checked = true;
+    v.disabled = pilot;
+    $('voiceLbl').textContent = pilot ? 'Voice-over included' : 'AI voice-over (+₱299 per video)';
+    $('cutLbl').textContent = pilot ? 'Add a 15-second cut-down (+₱699)' : 'Add a 15-second cut-down (+₱699 per video)';
+    calc();
+  }
+
+  function calcPilot() {
+    const cut = $('cut').checked;
+    const total = pilotPrice() + (cut ? 699 : 0);
+    $('total').textContent = peso(total);
+    $('per').textContent = peso(total);
+    $('units').textContent = 'Pilot (credited toward a pack within 30 days)';
+    $('days').textContent = '2–3 business days';
+    lastText = [
+      'Hi Creative Vibe! Here is my video brief:',
+      'Order: Pilot Ad (first-time client)',
+      'Business: ' + ($('biz').value || '-'),
+      'Product and goal: ' + ($('prod').value || '-'),
+      'Video: 1 x 30s product ad, ' + $('lang').value + ' voice-over included' + (cut ? ', plus a 15s cut-down' : ''),
+      'Posting on: ' + $('plat').value,
+      'Needed by: ' + ($('due').value || 'flexible'),
+      'Pilot estimate from website: ' + peso(total) + (cut ? ' (Pilot Ad ' + peso(pilotPrice()) + ' + 15s cut-down ' + peso(699) + ')' : ' (Pilot Ad)'),
+    ].join('\n');
+    $('mail').href = 'mailto:royal1litre@gmail.com?subject=' + encodeURIComponent('Pilot Ad brief: ' + ($('biz').value || 'new client')) + '&body=' + encodeURIComponent(lastText);
+  }
 
   function calc() {
+    if (isPilot()) return calcPilot();
     const d = +$('dur').value, st = +$('style').value;
     const q = Math.min(50, Math.max(1, parseInt($('qty').value, 10) || 1));
     const r = rateFor(d);
@@ -605,6 +668,12 @@
     $('mail').href = 'mailto:royal1litre@gmail.com?subject=' + encodeURIComponent('Video brief: ' + ($('biz').value || 'new client')) + '&body=' + encodeURIComponent(lastText);
   }
 
+  $('modePilot').addEventListener('change', () => setMode(true));
+  $('modeReg').addEventListener('change', () => setMode(false));
+  document.addEventListener('vibe:pilotprice', calc);
+  // Links elsewhere on the page pick the matching quote mode (data-quote="pilot" or "regular")
+  document.querySelectorAll('a[href="#quote"][data-quote]').forEach(a =>
+    a.addEventListener('click', () => setMode(a.dataset.quote === 'pilot')));
   $('brief').addEventListener('input', calc);
   $('brief').addEventListener('change', calc);
   $('brief').addEventListener('submit', e => e.preventDefault());
@@ -617,7 +686,7 @@
       $('copied').textContent = 'Copy was blocked by your browser. Select the fields and copy them manually.';
     }
   });
-  calc();
+  setMode(isPilot());
 
   // Price bar: show once the hero has scrolled away, hide while the quote builder,
   // booking, payment, final countdown card (#start) or footer is on screen, so it never covers them and two countdowns never show at once.
