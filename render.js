@@ -52,6 +52,26 @@
     }
   }
 
+  // Before / With Creative Vibe. The section starts hidden in the HTML and only appears
+  // when both beforeAfter.before (photo) and beforeAfter.after (MP4) are filled in.
+  const ba = data.beforeAfter || {};
+  const baSec = document.getElementById('before-after');
+  const baBefore = String(ba.before || '').trim(), baAfter = String(ba.after || '').trim();
+  if (baSec && baBefore && baAfter) {
+    const img = document.getElementById('baBefore');
+    img.src = baBefore;
+    img.alt = String(ba.beforeAlt || '').trim() || 'The original phone photo of the product, before editing';
+    const vid = document.getElementById('baAfter');
+    const poster = String(ba.poster || '').trim();
+    if (poster) vid.poster = poster; else vid.preload = 'metadata';
+    vid.src = baAfter;
+    vid.setAttribute('aria-label', 'The finished video ad made from the photo');
+    const cap = String(ba.caption || '').trim() || 'DEMO: our own product. AI-assisted video.';
+    document.getElementById('baCap').textContent = cap;
+    baSec.hidden = false;
+    document.querySelectorAll('[data-ba]').forEach(el => { el.hidden = false; });
+  }
+
   // Only one video plays at a time
   document.addEventListener('play', e => {
     document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); });
@@ -130,6 +150,75 @@
       const note = document.getElementById('payNote');
       note.textContent = pay.note || '';
       note.hidden = !pay.note;
+    }
+  }
+
+  // Booking calendar. The section and every [data-book] link start hidden in the HTML
+  // and only appear when booking.url is a valid link from a supported scheduler.
+  const book = data.booking || {};
+  const bookSec = document.getElementById('book');
+  const bookLink = (() => {
+    let u;
+    try { u = new URL(String(book.url || '').trim()); } catch (e) { return null; }
+    if (u.protocol !== 'https:' || u.username || u.password) return null;
+    const h = u.hostname.toLowerCase(), p = u.pathname;
+    const open = u.href;
+    const embed = new URL(open);
+    if ((h === 'calendly.com' || h === 'www.calendly.com') && p.length > 1) {
+      embed.searchParams.set('hide_gdpr_banner', '1');
+      embed.searchParams.set('embed_type', 'Inline');
+      embed.searchParams.set('embed_domain', location.hostname || 'localhost');
+      return {open, embed: embed.href, who: 'Calendly'};
+    }
+    if ((h === 'cal.com' || h === 'app.cal.com') && p.length > 1) {
+      embed.searchParams.set('embed', 'true');
+      return {open, embed: embed.href, who: 'Cal.com'};
+    }
+    if (h === 'calendar.google.com' && /^\/calendar\/.*appointments\//.test(p)) {
+      embed.searchParams.set('gv', 'true');
+      return {open, embed: embed.href, who: 'Google Calendar'};
+    }
+    // Google short links refuse to load inside other sites, so they show as a button only
+    if (h === 'calendar.app.google' && p.length > 1) return {open, embed: '', who: 'Google Calendar'};
+    if ((h === 'tidycal.com' || h === 'www.tidycal.com') && p.length > 1) {
+      embed.searchParams.set('embed', '1');
+      return {open, embed: embed.href, who: 'TidyCal'};
+    }
+    return null;
+  })();
+  if (book.url && !bookLink) console.warn('content.js booking.url is not a supported https scheduling link; the booking section stays hidden.');
+  if (bookSec && bookLink) {
+    const title = String(book.title || '').trim() || 'Book a free 15-minute call';
+    bookSec.hidden = false;
+    document.querySelectorAll('[data-book]').forEach(el => { el.hidden = false; });
+    document.getElementById('bookTitle').textContent = title;
+    const note = document.getElementById('bookNote');
+    note.textContent = book.note || '';
+    note.hidden = !book.note;
+    document.getElementById('bookLink').href = bookLink.open;
+    const box = document.getElementById('bookBox');
+    if (bookLink.embed) {
+      const f = document.createElement('iframe');
+      f.title = title + ' (booking calendar by ' + bookLink.who + ')';
+      f.loading = 'lazy';
+      f.src = bookLink.embed;
+      box.appendChild(f);
+    } else {
+      // Button-only mode
+      box.className = 'bkbtn';
+      const h = document.createElement('h3');
+      h.textContent = 'Pick a time that suits you';
+      const p = document.createElement('p');
+      p.className = 'small';
+      p.textContent = 'The booking page opens in a new tab. Choose a free slot and you get a confirmation by email.';
+      const a = document.createElement('a');
+      a.className = 'btn blue';
+      a.href = bookLink.open;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Open the booking page';
+      box.append(h, p, a);
+      document.getElementById('bookFallback').hidden = true;
     }
   }
 }

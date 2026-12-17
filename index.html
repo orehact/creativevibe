@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Creative Vibe</title>
 <meta name="claude:search" content="Landing page for an AI video ad studio in Cagayan de Oro that turns product photos into short ads with Bisaya, Taglish or English voice-overs. Visitors watch sample ads, read client reviews, compare prices for pilot ads, video packs, campaigns and an annual membership, and estimate a quote. Clean white product-page style with a dark glowing hero, blue pill buttons and dark mock-up cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,12 @@
     <a class="btn blue" href="#quote">Get a quote</a>
   </div>
 </nav>
+
+<!-- Price bar (fixed to the bottom of the screen; placed after the nav so keyboard users reach it early): hidden until the script at the end of this page shows it after the hero; hides again near the quote, payment, final call-to-action and footer. -->
+<aside class="pbar" id="pbar" aria-label="Pilot Ad offer" hidden>
+  <p><b>Pilot Ad ₱1,799</b> <span>30s ad with voice-over</span><span class="dot"> · </span><span>ready in 2–3 business days</span></p>
+  <a class="btn blue" href="#quote">Get a pilot ad</a>
+</aside>
 
 <header class="hero band" id="top">
   <div class="wrap">
@@ -95,6 +101,28 @@
     <div class="filters" id="filters"></div>
     <div class="reels" id="samples"></div>
     <div class="cta" style="margin-top:32px"><a class="btn blue" href="#quote">Get one for your business</a></div>
+  </div>
+</section>
+
+<!-- Before / With Creative Vibe. Hidden until content.js beforeAfter.before and .after are both filled in (render.js). -->
+<section class="band center" id="before-after" hidden>
+  <div class="wrap">
+    <div class="eyebrow">Before and after</div>
+    <h2>From a phone photo to a finished ad</h2>
+    <p class="lead">Same product: the kind of photo you send us, and the ad we make from it.</p>
+    <div class="ba">
+      <figure class="card">
+        <div class="bahead"><span class="tag">Before: phone photo</span></div>
+        <img id="baBefore" alt="" loading="lazy" decoding="async">
+      </figure>
+      <span class="baarrow" aria-hidden="true">→</span>
+      <figure class="card">
+        <div class="bahead"><span class="tag">With Creative Vibe</span><span class="ailabel">AI-assisted</span></div>
+        <video id="baAfter" muted playsinline controls preload="none"></video>
+      </figure>
+    </div>
+    <p class="small bacap" id="baCap"></p>
+    <div class="cta" style="margin-top:24px"><a class="btn blue" href="#quote">Start a ₱1,799 pilot ad</a></div>
   </div>
 </section>
 
@@ -177,6 +205,44 @@
       <p>Standard delivery for a 30-second ad once your brief, photos and payment are in. Campaigns take 5–7 business days.</p>
       <a class="btn" href="#quote">Get a quote</a>
     </div>
+  </div>
+</section>
+
+<section class="band center inc" id="included">
+  <div class="wrap">
+    <div class="eyebrow">What's included</div>
+    <h2>What you get, and what we need from you</h2>
+    <p class="lead">Everything in a ₱1,799 Pilot Ad, and the short list of things to send so we can start.</p>
+    <div class="incgrid">
+      <div class="card">
+        <span class="tag">What you get · Pilot Ad</span>
+        <h3>One finished 30-second ad</h3>
+        <ul class="ticks">
+          <li>One 30-second vertical MP4 made from your photos</li>
+          <li>Voice-over in Bisaya, Taglish or English, included</li>
+          <li>Captions, licensed music and basic branding</li>
+          <li>AI label where the platform requires it</li>
+          <li>One consolidated revision</li>
+          <li>A private download link</li>
+          <li>Ready in 2–3 business days</li>
+          <li>The full ₱1,799 counts toward a Vibe Pack bought within 30 days</li>
+        </ul>
+      </div>
+      <div class="card send">
+        <span class="tag">What you send</span>
+        <h3>Five things we need to start</h3>
+        <ul class="ticks">
+          <li>3–5 clear product photos, or a short clip (phone photos are fine)</li>
+          <li>Your logo, if you have one</li>
+          <li>The offer or price you want to promote</li>
+          <li>Where you'll post: Facebook, TikTok or Shopee</li>
+          <li>Your deadline</li>
+        </ul>
+        <p class="small">The 2–3 days start once your photos, brief and payment are in. You confirm you have permission for all logos, photos and people shown.</p>
+      </div>
+    </div>
+    <p class="honest">We don't promise sales or views. We make a clear, good-looking ad.</p>
+    <div class="cta" style="margin-top:20px"><a class="btn blue" href="#quote">Get a pilot ad</a></div>
   </div>
 </section>
 
@@ -529,6 +595,28 @@
     }
   });
   calc();
+
+  // Price bar: show once the hero has scrolled away, hide while the quote builder,
+  // booking, payment, final call-to-action or footer is on screen so it never covers them.
+  const bar = $('pbar');
+  if (bar && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const update = () => {
+      // Never hide the bar while a keyboard user is on its button
+      if (seen.size && bar.contains(document.activeElement)) return;
+      bar.classList.toggle('on', !seen.size);
+    };
+    const watch = margin => new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      update();
+    }, {rootMargin: margin});
+    watch('-72px 0px 0px 0px').observe($('top'));
+    const stops = watch('0px');
+    [$('quote'), $('book'), $('pay'), document.querySelector('.final'), document.querySelector('footer')]
+      .filter(Boolean).forEach(z => stops.observe(z));
+    bar.addEventListener('focusout', () => setTimeout(update));
+    bar.hidden = false;
+  }
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

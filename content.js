@@ -12,6 +12,14 @@
   Save your QR Ph image (PNG or JPG) in the "videos" folder and put its name below.
   The "How to pay" section shows when qr or accountNumber is filled in.
 
+  BOOKING CALENDAR
+  Paste your scheduling link into booking.url below. The "Book a call" section
+  and buttons stay hidden while it is empty. Steps are in HOW-TO-ADD-CONTENT.md.
+
+  BEFORE / AFTER
+  Put the phone photo and the finished MP4 in the "videos" folder and fill in
+  beforeAfter.before and beforeAfter.after. The section stays hidden while either is empty.
+
   TESTIMONIALS
   Only add reviews from real clients who said yes to being shown on the website.
   Set permission: true only after they agree. Reviews without it are hidden.
@@ -27,6 +35,31 @@ window.VIBE_CONTENT = {
     accountNumber: "",            // type your account number between the quotes
     note: "",                     // optional extra line
     receiptForm: "1WKE41"         // Tally form ID for receipt uploads (tally.so/r/1WKE41)
+  },
+
+  booking: {
+    // Your scheduling link. Leave "" until you have one. Accepted links:
+    //   Calendly ........ https://calendly.com/your-name/15min
+    //   Cal.com ......... https://cal.com/your-name/15min
+    //   Google Calendar . https://calendar.google.com/calendar/appointments/schedules/...
+    //                     (short https://calendar.app.google/... links also work,
+    //                      but show as a button instead of a calendar on the page)
+    //   TidyCal ......... https://tidycal.com/your-name/15-minute-call
+    url: "",
+    title: "Book a free 15-minute call",
+    note: "Free, no obligation. Pick a time that suits you and we'll call or video-chat with you then."
+  },
+
+  beforeAfter: {
+    // "Before / With Creative Vibe" on the home page: a plain phone photo next to the finished ad.
+    // The section stays hidden until BOTH before and after are filled in.
+    // Use only real files: our own demo product, or a client who agreed to portfolio use.
+    // Never use stock photos or placeholders. Video: MP4 (H.264), under 25 MB.
+    before: "",      // the original phone photo, e.g. "videos/iced-coffee-before.jpg"
+    beforeAlt: "",   // short description of the photo, e.g. "Phone photo of an iced coffee cup on a table"
+    after: "",       // the finished ad, e.g. "videos/iced-coffee-demo-30s.mp4"
+    poster: "",      // optional cover image for the video, e.g. "videos/iced-coffee-demo-cover.jpg"
+    caption: "DEMO: our own product. AI-assisted video." // always shown under the pair
   },
 
   samples: [
