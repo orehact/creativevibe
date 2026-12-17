@@ -76,4 +76,47 @@
         : `${reviews.length} client review${reviews.length > 1 ? 's' : ''}`;
     }
   }
+
+  // Payment QR
+  const pay = data.payment || {};
+  const qr = document.getElementById('payQr');
+  if (qr) {
+    const sec = qr.closest('[data-hide-empty]');
+    if (!pay.qr && !pay.accountNumber) {
+      if (sec) sec.hidden = true;
+      document.querySelectorAll('a[href="#pay"]').forEach(a => a.replaceWith(document.createTextNode('How to pay')));
+    } else {
+      if (pay.qr) qr.src = pay.qr; else qr.hidden = true;
+      if (pay.accountNumber) {
+        document.getElementById('payBank').hidden = false;
+        document.getElementById('payBankName').textContent = (pay.bank || 'Bank') + (pay.accountName ? ' · ' + pay.accountName : '');
+        document.getElementById('payAcct').textContent = pay.accountNumber;
+        const b = document.getElementById('payCopy');
+        b.onclick = () => navigator.clipboard.writeText(String(pay.accountNumber).replace(/\s+/g, '')).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy account number', 2000); }, () => {});
+      }
+      document.getElementById('payName').textContent = pay.accountName ? 'Account name: ' + pay.accountName : 'Creative Vibe';
+      document.getElementById('payVia').textContent = pay.via || '';
+      if (pay.receiptForm && /^[A-Za-z0-9]+$/.test(pay.receiptForm)) {
+        const id = pay.receiptForm;
+        document.getElementById('receipt').hidden = false;
+        document.getElementById('receiptLink').href = 'https://tally.so/r/' + id;
+        const f = document.createElement('iframe');
+        f.title = 'Upload your payment receipt';
+        f.loading = 'lazy';
+        f.width = '100%';
+        f.height = '900';
+        f.style.border = '0';
+        f.dataset.tallySrc = 'https://tally.so/embed/' + id + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
+        document.getElementById('receiptBox').appendChild(f);
+        const load = () => (typeof Tally !== 'undefined') ? Tally.loadEmbeds() : document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(e => { e.src = e.dataset.tallySrc; });
+        const s = document.createElement('script');
+        s.src = 'https://tally.so/widgets/embed.js';
+        s.onload = load; s.onerror = load;
+        document.body.appendChild(s);
+      }
+      const note = document.getElementById('payNote');
+      note.textContent = pay.note || '';
+      note.hidden = !pay.note;
+    }
+  }
 }

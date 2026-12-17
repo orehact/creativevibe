@@ -198,3 +198,20 @@ footer a:hover{color:var(--ink)}
 [hidden]{display:none!important}
 .logo{white-space:nowrap}
 @media(max-width:400px){nav .wrap{gap:10px}.logo{font-size:15px}nav .btn{padding:0 14px;font-size:14px}}
+
+/* How to pay */
+.pay{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start;margin-top:36px;text-align:left}
+.payqr{margin:0;text-align:center;padding:22px}
+.payqr img{display:block;width:100%;max-width:280px;height:auto;margin:0 auto 14px;border-radius:24px;background:#fff;clip-path:inset(3px round 22px)}
+.payqr figcaption b{display:block}
+.paysteps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+.paysteps li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;background:var(--tint);border-radius:18px;color:var(--soft);font-size:15.5px}
+.paysteps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.paysteps b{color:var(--ink);display:block}
+@media(max-width:760px){.pay{grid-template-columns:minmax(0,1fr)}}
+.paybank{display:flex;flex-direction:column;gap:4px;align-items:center;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.paybank .acct{font-size:22px;font-weight:700;letter-spacing:.04em}
+.paybank .btn{margin-top:8px}
+.receipt{margin:28px auto 0;max-width:760px;text-align:left}
+.receipt h3{margin:0 0 6px;font-size:22px}
+.receipt iframe{display:block;width:100%;margin-top:8px}
