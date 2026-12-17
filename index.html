@@ -28,16 +28,19 @@
 
 <!-- Price bar (fixed to the bottom of the screen; placed after the nav so keyboard users reach it early): hidden until the script at the end of this page shows it after the hero; hides again near the quote, payment, final call-to-action and footer. -->
 <aside class="pbar" id="pbar" aria-label="Pilot Ad offer" hidden>
-  <p><b>Pilot Ad ₱1,799</b> <span>30s ad with voice-over</span><span class="dot"> · </span><span>ready in 2–3 business days</span></p>
+  <!-- Prices, dates and the countdown are filled in by render.js from content.js (pilot). Before the deadline the [data-pilot-before] parts show; after it they hide and the [data-pilot-after] parts show. -->
+  <p><b>Pilot Ad <span data-pilot-price>₱1,799</span></b>
+    <span class="pbdead" data-pilot-before><span class="dot" aria-hidden="true"> · </span><span class="pbl" aria-hidden="true">Price goes to <span data-pilot-next>₱2,199</span> after <span data-pilot-endshort>January 31</span></span><span class="pbs" aria-hidden="true">From <span data-pilot-nextday>February 1</span>: <span data-pilot-next>₱2,199</span></span><span class="cd" data-pilot-countdown aria-hidden="true" hidden><span data-u="d"></span> <span data-u="h"></span> <span data-u="m"></span><span class="cds"> <span data-u="s"></span></span></span><span class="sr"> until <span data-pilot-endlong>January 31, 2027</span>, <span data-pilot-endtime>11:59 PM</span> Philippine time. From <span data-pilot-nextday>February 1</span>: <span data-pilot-next>₱2,199</span>.</span></span>
+    <span class="pbplain" data-pilot-after hidden><span class="dot"> · </span>30s ad with voice-over<span class="dot"> · </span><span class="pbday">ready in 2–3 business days</span></span></p>
   <a class="btn blue" href="#quote">Get a pilot ad</a>
 </aside>
 
 <header class="hero band" id="top">
   <div class="wrap">
     <h1>Scroll-stopping video ads for your small business</h1>
-    <p class="lead">We turn your real product photos into short ads for Facebook, TikTok and Shopee, with hooks and voice-overs in Bisaya, Taglish or English. Made in Cagayan de Oro.</p>
+    <p class="lead">Your product photos, turned into short video ads with Bisaya, Taglish or English voice-overs.</p>
     <div class="cta">
-      <a class="btn blue" href="#quote">Start a ₱1,799 pilot ad</a>
+      <a class="btn blue" href="#quote"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a>
       <a class="btn ghost" href="#pricing">See pricing</a>
     </div>
     <div class="facts">
@@ -122,7 +125,7 @@
       </figure>
     </div>
     <p class="small bacap" id="baCap"></p>
-    <div class="cta" style="margin-top:24px"><a class="btn blue" href="#quote">Start a ₱1,799 pilot ad</a></div>
+    <div class="cta" style="margin-top:24px"><a class="btn blue" href="#quote"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a></div>
   </div>
 </section>
 
@@ -146,7 +149,7 @@
       <div class="eyebrow">How it works</div>
       <h2>From product photo to posted ad</h2>
       <p class="lead">No AI skills or equipment needed. You send the product, we handle the rest.</p>
-      <div class="cta"><a class="btn blue" href="#quote">Start a ₱1,799 pilot ad</a></div>
+      <div class="cta"><a class="btn blue" href="#quote"><span>Start a <span data-pilot-price>₱1,799</span> pilot ad</span></a></div>
     </div>
 
     <div class="rows">
@@ -212,7 +215,7 @@
   <div class="wrap">
     <div class="eyebrow">What's included</div>
     <h2>What you get, and what we need from you</h2>
-    <p class="lead">Everything in a ₱1,799 Pilot Ad, and the short list of things to send so we can start.</p>
+    <p class="lead">Everything in a <span data-pilot-price>₱1,799</span> Pilot Ad, and the short list of things to send so we can start.</p>
     <div class="incgrid">
       <div class="card">
         <span class="tag">What you get · Pilot Ad</span>
@@ -225,7 +228,7 @@
           <li>One consolidated revision</li>
           <li>A private download link</li>
           <li>Ready in 2–3 business days</li>
-          <li>The full ₱1,799 counts toward a Vibe Pack bought within 30 days</li>
+          <li>The full Pilot price counts toward a Vibe Pack bought within 30 days</li>
         </ul>
       </div>
       <div class="card send">
@@ -256,13 +259,14 @@
       <div class="card plan pick">
         <span class="tag">Start here</span>
         <h3>Pilot Ad</h3>
-        <div class="price">₱1,799</div>
+        <div class="price" data-pilot-price>₱1,799</div>
         <div class="per">one 30-second ad, first-time clients</div>
+        <p class="pdead" data-pilot-before><span data-pilot-price>₱1,799</span> until <span data-pilot-endlong>January 31, 2027</span> (<span data-pilot-endtime>11:59 PM</span> PH time). From <span data-pilot-nextday>February 1</span>: <span data-pilot-next>₱2,199</span>.<span class="cd" data-pilot-countdown aria-hidden="true" hidden><span data-u="d"></span> <span data-u="h"></span> <span data-u="m"></span> <span data-u="s"></span> left</span></p>
         <ul class="ticks">
           <li>Made from your product photo or footage</li>
           <li>Voice-over in Bisaya, Taglish or English included</li>
           <li>One consolidated revision</li>
-          <li>The full ₱1,799 counts toward a Vibe Pack bought within 30 days</li>
+          <li>The full Pilot price counts toward a Vibe Pack bought within 30 days</li>
         </ul>
         <a class="btn blue" href="#quote">Get a pilot ad</a>
       </div>
@@ -487,6 +491,7 @@
       <h2>Questions, answered</h2>
     </div>
     <details><summary>Do my credits expire?</summary><p>No. Credits you pay for never expire. They're used one request at a time, can't be transferred or exchanged for cash, and are refunded pro-rata if the service closes. Promotional credits, like the Pilot Ad credit, show their end date when you get them.</p></details>
+    <details data-pilot-before><summary><span>Is the <span data-pilot-price>₱1,799</span> price going to change?</span></summary><p>Yes. <span data-pilot-price>₱1,799</span> applies to Pilot Ads paid by <span data-pilot-endlong>January 31, 2027</span>, <span data-pilot-endtime>11:59 PM</span> Philippine time. From <span data-pilot-nextday>February 1</span> the Pilot Ad is <span data-pilot-next>₱2,199</span>. Your <span data-pilot-price>₱1,799</span> still counts in full toward a pack bought within 30 days.</p></details>
     <details><summary>Is there a lifetime membership?</summary><p>No. We offer Vibe Club Annual instead: ₱2,499 for 12 months with clear benefits and prices locked for the year. It never renews by itself; you choose whether to continue.</p></details>
     <details><summary>Will people know it's AI?</summary><p>We label AI-generated content wherever TikTok, Shopee or other platforms require it. Because we build from your real product photos, your product looks like your product. We never make fake testimonials or endorsements.</p></details>
     <details><summary>How many revisions do I get?</summary><p>One consolidated revision per standard video. Send all your changes together. Extra changes or new concepts are quoted before we start.</p></details>
@@ -500,7 +505,7 @@
 <section class="band final center">
   <div class="wrap">
     <h2>Ready to make your first ad?</h2>
-    <p class="lead">Start with a ₱1,799 pilot. If you like it, the full amount goes toward your first pack.</p>
+    <p class="lead">Start with a <span data-pilot-price>₱1,799</span> pilot. If you like it, the full amount goes toward your first pack.</p>
     <div class="cta"><a class="btn blue" href="#quote">Build your quote</a><a class="btn ghost" href="#book" data-book hidden>Book a free call</a><a class="btn ghost" href="tel:+639368404498">Call 0936 840 4498</a></div>
   </div>
 </section>

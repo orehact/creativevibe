@@ -29,6 +29,53 @@
       ${t.service || t.date ? `<div class="pills">${[t.service, t.date].filter(Boolean).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>` : ''}
     </figure>`;
 
+  // Pilot price and countdown (content.js → pilot). One fixed end time for every visitor:
+  // nothing is stored per visitor. Before endsAt: [data-pilot-price] shows price, [data-pilot-before]
+  // (deadline lines, countdowns) shows. From endsAt: nextPrice everywhere, [data-pilot-before] hides,
+  // [data-pilot-after] shows. The HTML holds the current price as a no-JavaScript fallback.
+  {
+    const p = data.pilot || {};
+    const peso = n => '₱' + Math.round(n).toLocaleString('en-US');
+    const end = Date.parse(String(p.endsAt || ''));
+    const hasNext = Number.isFinite(end) && +p.nextPrice > 0;
+    const set = (sel, txt) => document.querySelectorAll(sel).forEach(el => { el.textContent = txt; });
+    const fmt = (t, o) => { try { return new Intl.DateTimeFormat('en-US', Object.assign({timeZone: 'Asia/Manila'}, o)).format(t); } catch (e) { return ''; } };
+    if (hasNext) {
+      const last = new Date(end - 1); // last moment of the current price, Philippine time
+      const lastLong = fmt(last, {month: 'long', day: 'numeric', year: 'numeric'});
+      const lastShort = fmt(last, {month: 'long', day: 'numeric'});
+      const lastTime = fmt(last, {hour: 'numeric', minute: '2-digit', hour12: true});
+      const nextDay = fmt(new Date(end), {month: 'long', day: 'numeric'});
+      if (lastLong) set('[data-pilot-endlong]', lastLong);
+      if (lastShort) set('[data-pilot-endshort]', lastShort);
+      if (lastTime) set('[data-pilot-endtime]', lastTime);
+      if (nextDay) set('[data-pilot-nextday]', nextDay);
+      set('[data-pilot-next]', peso(p.nextPrice));
+    }
+    const apply = () => {
+      const after = hasNext && Date.now() >= end;
+      const now = after ? +p.nextPrice : +p.price;
+      if (now > 0) set('[data-pilot-price]', peso(now));
+      document.querySelectorAll('[data-pilot-before]').forEach(el => { el.hidden = after || !hasNext; });
+      document.querySelectorAll('[data-pilot-after]').forEach(el => { el.hidden = !(after || !hasNext); });
+      return after || !hasNext;
+    };
+    if (!apply()) {
+      const clocks = document.querySelectorAll('[data-pilot-countdown]');
+      const pad = n => String(n).padStart(2, '0');
+      const tick = () => {
+        const left = end - Date.now();
+        if (left <= 0) { clearInterval(timer); apply(); return; }
+        const s = Math.floor(left / 1000);
+        const parts = {d: Math.floor(s / 86400) + 'd', h: pad(Math.floor(s / 3600) % 24) + 'h', m: pad(Math.floor(s / 60) % 60) + 'm', s: pad(s % 60) + 's'};
+        clocks.forEach(c => c.querySelectorAll('[data-u]').forEach(u => { u.textContent = parts[u.dataset.u]; }));
+      };
+      const timer = setInterval(tick, 1000);
+      tick();
+      clocks.forEach(c => { c.hidden = false; });
+    }
+  }
+
   // Sample videos
   const sBox = document.getElementById('samples');
   if (sBox) {

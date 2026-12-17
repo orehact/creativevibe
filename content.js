@@ -20,12 +20,28 @@
   Put the phone photo and the finished MP4 in the "videos" folder and fill in
   beforeAfter.before and beforeAfter.after. The section stays hidden while either is empty.
 
+  PILOT PRICE AND COUNTDOWN
+  pilot.price shows everywhere until pilot.endsAt. After that the site shows
+  pilot.nextPrice by itself and the countdown disappears. Only the founder changes these.
+
   TESTIMONIALS
   Only add reviews from real clients who said yes to being shown on the website.
   Set permission: true only after they agree. Reviews without it are hidden.
 */
 
 window.VIBE_CONTENT = {
+
+  pilot: {
+    // FOUNDER DECISION ONLY. The countdown is the same for every visitor: it counts down to
+    // endsAt and never restarts per visitor, per visit or per device. Never move endsAt to
+    // "extend" the offer unless the price change itself has really been moved.
+    // When endsAt passes, the site switches to nextPrice on its own and the countdown hides.
+    price: 1799,                         // Pilot Ad price now (voice-over included)
+    nextPrice: 2199,                     // Pilot Ad price from endsAt
+    endsAt: "2027-02-01T00:00:00+08:00"  // when nextPrice starts, Philippine time (+08:00).
+                                         // Use midnight at the START of the first new-price day:
+                                         // this one means "1,799 until Jan 31, 2027, 11:59 PM".
+  },
 
   payment: {
     qr: "videos/payment-qr.png",  // your QR Ph / InstaPay code
