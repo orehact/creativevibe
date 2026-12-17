@@ -84,10 +84,8 @@
   const sBox = document.getElementById('samples');
   if (sBox) {
     const sec = sBox.closest('[data-hide-empty]');
-    if (!samples.length && sec) {
-      sec.hidden = true;
-      document.querySelectorAll('[href="#work"]').forEach(a => a.hidden = true);
-    } else {
+    if (sec) sec.hidden = false;
+    {
       sBox.innerHTML = samples.map(reel).join('');
       const cats = [...new Set(samples.map(s => s.category).filter(Boolean))];
       const bar = document.getElementById('filters');
@@ -103,6 +101,19 @@
     }
   }
 
+  const types = document.getElementById('portfolioTypes');
+  if (types) {
+    const categories = [['Food & beverage','Product close-ups and menu promotions'],['Beauty & skincare','Product benefits and lifestyle visuals'],['Fashion','Collection launches and outfit promos'],['Automotive','Product features and cinematic motion'],['UGC-style','Social-first hooks and demonstrations'],['CGI concepts','Creative product reveals and visual effects']];
+    types.innerHTML = categories.filter(([name]) => !samples.some(s => s.category === name)).map(([name,detail]) => '<article class="card concept"><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><a href="#quote" data-quote="regular">Request a quote</a></article>').join('');
+    types.hidden = !types.children.length;
+    if (samples.length) {
+      const heading=document.querySelector('#work h2');
+      if (heading) heading.textContent='Sample ads and video styles';
+      const lead=document.querySelector('#work .lead');
+      if (lead) lead.textContent='Watch our available samples or explore more video styles below.';
+    }
+  }
+  document.querySelectorAll('.mobile-nav a').forEach(a => a.addEventListener('click',()=>a.closest('details').open=false));
   // Before / With Creative Vibe. The section starts hidden in the HTML and only appears
   // when both beforeAfter.before (photo) and beforeAfter.after (MP4) are filled in.
   const ba = data.beforeAfter || {};

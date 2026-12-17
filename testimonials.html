@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creative Vibe reviews</title>
-<meta name="claude:search" content="Client reviews page for an AI video ad studio in Cagayan de Oro. Visitors read written and video testimonials from clients and can send their own review by email with permission to publish it. Clean white style with a dark glowing header, review cards with star ratings and blue pill buttons.">
+<title>Client Reviews | Creative Vibe</title>
+<meta name="description" content="Read customer feedback about Creative Vibe's AI-assisted video ads, or share your experience.">
+<link rel="canonical" href="https://orehact.github.io/creativevibe/testimonials.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Client Reviews | Creative Vibe">
+<meta property="og:description" content="Read customer feedback about Creative Vibe's AI-assisted video ads, or share your experience.">
+<meta property="og:url" content="https://orehact.github.io/creativevibe/testimonials.html">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217c">
+<link rel="stylesheet" href="styles.css?v=20261217-launch1">
 </head>
 <body>
 
@@ -22,7 +29,7 @@
       <a href="testimonials.html" aria-current="page">Reviews</a>
       <a href="index.html#faq">FAQ</a>
     </div>
-    <a class="btn blue" href="index.html#quote">Get a quote</a>
+    <details class="mobile-nav"><summary aria-label="Navigation menu">Menu</summary><div><a href="index.html#work">Our work</a><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="testimonials.html">Reviews</a><a href="index.html#faq">FAQ</a></div></details><a class="btn blue" href="index.html#quote">Get a quote</a>
   </div>
 </nav>
 
@@ -111,13 +118,13 @@
       <div><h4>Services</h4><a href="index.html#pricing">Pilot Ad</a><a href="index.html#pricing">Vibe Packs</a><a href="index.html#campaigns">Campaigns</a><a href="index.html#pricing">Ad + Page</a></div>
       <div><h4>Company</h4><a href="index.html#work">Our work</a><a href="testimonials.html">Client reviews</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a></div>
       <div><h4>Contact</h4><a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a><a href="tel:+639368404498">0936 840 4498</a></div>
-    </div>
+    <div><h4>Policies</h4><a href="privacy.html">Privacy notice</a><a href="terms.html">Service terms</a></div></div>
     <p class="small legal">We don't promise sales or virality; results depend on your offer and ad spend. Reviews are shown only with each client's permission.</p>
   </div>
 </footer>
 
-<script src="content.js?v=20261217c"></script>
-<script src="render.js?v=20261217c"></script>
+<script src="content.js?v=20261217-launch1"></script>
+<script src="render.js?v=20261217-launch1"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -149,6 +156,7 @@
   update();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script src="analytics.js?v=20261217-launch1"></script>
 </body>
 </html>
