@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Vibe Code reviews</title>
+<title>creativevibe reviews</title>
 <meta name="claude:search" content="Client reviews page for an AI video ad studio in Cagayan de Oro. Visitors read written and video testimonials from clients and can send their own review by email with permission to publish it. Clean white style with a dark glowing header, review cards with star ratings and blue pill buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="index.html"><span class="mark"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></span>Project Vibe Code</a>
+    <a class="logo" href="index.html"><span class="mark"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></span>creativevibe</a>
     <div class="links">
       <a href="index.html#work">Our work</a>
       <a href="index.html#how">How it works</a>
@@ -30,7 +30,7 @@
   <div class="wrap">
     <div class="chip" style="margin-bottom:18px">Client reviews</div>
     <h1>What our clients say</h1>
-    <p class="lead">Every review on this page comes from a real Project Vibe Code client and is shared with their permission.</p>
+    <p class="lead">Every review on this page comes from a real creativevibe client and is shared with their permission.</p>
     <p class="lead" id="reviewCount" style="color:#fff;font-weight:600;margin:0"></p>
   </div>
 </header>
@@ -83,7 +83,7 @@
         <label class="full" for="rText" style="grid-column:1/-1">Your review
           <textarea id="rText" placeholder="How was working with us? How did your ad perform?"></textarea>
         </label>
-        <div class="chk" style="grid-column:1/-1;align-items:flex-start"><input id="rOk" type="checkbox" style="margin-top:3px"><label for="rOk">I agree that Project Vibe Code may show my name, business and review on its website and social media.</label></div>
+        <div class="chk" style="grid-column:1/-1;align-items:flex-start"><input id="rOk" type="checkbox" style="margin-top:3px"><label for="rOk">I agree that creativevibe may show my name, business and review on its website and social media.</label></div>
         <div class="cta" style="grid-column:1/-1">
           <a class="btn blue" id="rSend" href="mailto:royal1litre@gmail.com" aria-disabled="true">Send review by email</a>
         </div>
@@ -105,7 +105,7 @@
   <div class="wrap">
     <div class="fcols">
       <div>
-        <a class="logo" href="index.html" style="color:var(--ink);padding:0 0 10px"><span class="mark"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></span>Project Vibe Code</a>
+        <a class="logo" href="index.html" style="color:var(--ink);padding:0 0 10px"><span class="mark"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></span>creativevibe</a>
         <p class="small">AI video ads for Cagayan de Oro businesses. Cagayan de Oro City, Philippines.</p>
       </div>
       <div><h4>Services</h4><a href="index.html#pricing">Pilot Ad</a><a href="index.html#pricing">Vibe Packs</a><a href="index.html#campaigns">Campaigns</a><a href="index.html#pricing">Ad + Page</a></div>
@@ -138,7 +138,7 @@
       'Review:',
       $('rText').value,
       '',
-      'Permission: ' + ($('rOk').checked ? 'Yes, Project Vibe Code may show my name, business and review on its website and social media.' : 'Not given'),
+      'Permission: ' + ($('rOk').checked ? 'Yes, creativevibe may show my name, business and review on its website and social media.' : 'Not given'),
     ].join('\n');
     send.href = 'mailto:royal1litre@gmail.com?subject=' + encodeURIComponent('Review from ' + ($('rBiz').value || $('rName').value || 'a client')) + '&body=' + encodeURIComponent(body);
   }

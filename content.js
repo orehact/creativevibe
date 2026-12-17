@@ -1,5 +1,5 @@
 /*
-  PROJECT VIBE CODE — WEBSITE CONTENT
+  CREATIVEVIBE — WEBSITE CONTENT
   Edit this file to add your sample videos and customer testimonials.
   Full steps are in HOW-TO-ADD-CONTENT.md.
 
