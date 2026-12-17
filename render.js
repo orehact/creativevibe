@@ -67,7 +67,9 @@
         const left = end - Date.now();
         if (left <= 0) { clearInterval(timer); apply(); return; }
         const s = Math.floor(left / 1000);
-        const parts = {d: Math.floor(s / 86400) + 'd', h: pad(Math.floor(s / 3600) % 24) + 'h', m: pad(Math.floor(s / 60) % 60) + 'm', s: pad(s % 60) + 's'};
+        const dd = pad(Math.floor(s / 86400)), hh = pad(Math.floor(s / 3600) % 24), mm = pad(Math.floor(s / 60) % 60), ss = pad(s % 60);
+        // d/h/m/s: compact chips ("45d 08h"); dd/hh/mm/ss: bare two-digit tiles (bottom card on the home page)
+        const parts = {d: Math.floor(s / 86400) + 'd', h: hh + 'h', m: mm + 'm', s: ss + 's', dd, hh, mm, ss};
         clocks.forEach(c => c.querySelectorAll('[data-u]').forEach(u => { u.textContent = parts[u.dataset.u]; }));
       };
       const timer = setInterval(tick, 1000);

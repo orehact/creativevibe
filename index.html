@@ -502,11 +502,29 @@
   </div>
 </section>
 
-<section class="band final center">
+<!-- Final call to action: dark card with the Pilot offer and a big countdown, just above the footer.
+     Prices, dates and digits come from content.js (pilot) through render.js, the same clock as the price bar.
+     Without JavaScript the card shows the ₱1,799 button and the deadline line; the tiles stay hidden.
+     After the deadline the countdown and the deadline line hide and the button shows the new price. -->
+<section class="band endc" id="start" aria-labelledby="endTitle">
   <div class="wrap">
-    <h2>Ready to make your first ad?</h2>
-    <p class="lead">Start with a <span data-pilot-price>₱1,799</span> pilot. If you like it, the full amount goes toward your first pack.</p>
-    <div class="cta"><a class="btn blue" href="#quote">Build your quote</a><a class="btn ghost" href="#book" data-book hidden>Book a free call</a><a class="btn ghost" href="tel:+639368404498">Call 0936 840 4498</a></div>
+    <div class="endcard">
+      <h2 id="endTitle">Send us your photos.<br> Get a <span class="nw">30-second ad.</span></h2>
+      <p class="lead">Bisaya, Taglish or English voice-over included. Ready in 2–3 business days once your brief and payment are in.</p>
+      <div class="endcd" data-pilot-before data-pilot-countdown hidden>
+        <p class="endlbl" aria-hidden="true">Price goes up in</p>
+        <div class="tiles" aria-hidden="true">
+          <div><span class="tile" data-u="dd">00</span><span>Days</span></div>
+          <div><span class="tile" data-u="hh">00</span><span>Hours</span></div>
+          <div><span class="tile" data-u="mm">00</span><span>Minutes</span></div>
+          <div><span class="tile" data-u="ss">00</span><span>Seconds</span></div>
+        </div>
+        <p class="sr">The Pilot price changes to <span data-pilot-next>₱2,199</span> on <span data-pilot-nextday>February 1</span>, Philippine time.</p>
+      </div>
+      <a class="btn blue endbtn" href="#quote"><span>Get a pilot ad for <span data-pilot-price>₱1,799</span></span></a>
+      <p class="endalt"><a href="#quote">Build your full quote</a><a href="#book" data-book hidden>Book a free call</a><a href="tel:+639368404498">Call 0936 840 4498</a><a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a></p>
+      <p class="endfine"><span data-pilot-before>Pilot Ads paid by <span data-pilot-endlong>January 31, 2027</span>, <span data-pilot-endtime>11:59 PM</span> PH time are <span data-pilot-price>₱1,799</span>. From <span data-pilot-nextday>February 1</span>: <span data-pilot-next>₱2,199</span>. </span>The full Pilot price counts toward a Vibe Pack bought within 30 days. One consolidated revision included. We don't promise sales or views.</p>
+    </div>
   </div>
 </section>
 
@@ -602,7 +620,7 @@
   calc();
 
   // Price bar: show once the hero has scrolled away, hide while the quote builder,
-  // booking, payment, final call-to-action or footer is on screen so it never covers them.
+  // booking, payment, final countdown card (#start) or footer is on screen, so it never covers them and two countdowns never show at once.
   const bar = $('pbar');
   if (bar && 'IntersectionObserver' in window) {
     const seen = new Set();
@@ -617,7 +635,7 @@
     }, {rootMargin: margin});
     watch('-72px 0px 0px 0px').observe($('top'));
     const stops = watch('0px');
-    [$('quote'), $('book'), $('pay'), document.querySelector('.final'), document.querySelector('footer')]
+    [$('quote'), $('book'), $('pay'), $('start'), document.querySelector('footer')]
       .filter(Boolean).forEach(z => stops.observe(z));
     bar.addEventListener('focusout', () => setTimeout(update));
     bar.hidden = false;
