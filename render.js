@@ -84,15 +84,28 @@
     const sec = qr.closest('[data-hide-empty]');
     if (!pay.qr && !pay.accountNumber) {
       if (sec) sec.hidden = true;
-      document.querySelectorAll('a[href="#pay"]').forEach(a => a.replaceWith(document.createTextNode('How to pay')));
+      // Links inside sentences become plain text; stand-alone links are hidden
+      document.querySelectorAll('a[href="#pay"]').forEach(a => { if (a.closest('details')) a.replaceWith(document.createTextNode(a.textContent)); else a.hidden = true; });
     } else {
-      if (pay.qr) qr.src = pay.qr; else qr.hidden = true;
+      if (pay.qr) {
+        qr.src = pay.qr;
+        qr.alt = 'InstaPay QR code for paying ' + (pay.accountName || 'Creative Vibe');
+        document.getElementById('payActs').hidden = false;
+        document.getElementById('paySave').href = pay.qr;
+        document.getElementById('payOpen').href = pay.qr;
+      } else {
+        qr.hidden = true;
+        document.querySelector('.paycheck').hidden = true;
+      }
       if (pay.accountNumber) {
         document.getElementById('payBank').hidden = false;
         document.getElementById('payBankName').textContent = (pay.bank || 'Bank') + (pay.accountName ? ' · ' + pay.accountName : '');
         document.getElementById('payAcct').textContent = pay.accountNumber;
         const b = document.getElementById('payCopy');
-        b.onclick = () => navigator.clipboard.writeText(String(pay.accountNumber).replace(/\s+/g, '')).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy account number', 2000); }, () => {});
+        const msg = document.getElementById('payCopied');
+        b.onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(String(pay.accountNumber).replace(/\s+/g, '')) : Promise.reject())
+          .then(() => { b.textContent = 'Copied'; msg.textContent = ''; setTimeout(() => b.textContent = 'Copy account number', 2000); },
+                () => { msg.textContent = 'Copy was blocked. Press and hold the number to copy it.'; });
       }
       document.getElementById('payName').textContent = pay.accountName ? 'Account name: ' + pay.accountName : 'Creative Vibe';
       document.getElementById('payVia').textContent = pay.via || '';

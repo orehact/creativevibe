@@ -330,7 +330,7 @@
         <div class="cta"><a class="btn blue" id="mail" href="mailto:royal1litre@gmail.com">Send by email</a><button class="btn" type="button" id="copy">Copy my brief</button></div>
         <div id="copied"></div>
         <p style="margin:8px 0 0">Email: royal1litre@gmail.com<br>Call or text: <a href="tel:+639368404498">0936 840 4498</a></p>
-        <p class="small" style="color:#b9b9c6;margin-top:14px">Estimate only. We confirm the final price, rights and timeline before you pay. Launch prices for 2027.</p>
+        <p class="small" style="color:#b9b9c6;margin-top:14px">Estimate only. We confirm the final price, rights and timeline before you pay. Launch prices for 2027. <a href="#pay">How to pay</a></p>
       </div>
     </div>
   </div>
@@ -343,23 +343,30 @@
     <p class="lead">Pay only after we confirm your order and final price. QR Ph works with GCash, Maya and most Philippine bank apps.</p>
     <div class="pay">
       <figure class="card payqr">
-        <img id="payQr" alt="QR Ph code for paying Creative Vibe">
-        <figcaption><b id="payName"></b><span class="small" id="payVia"></span></figcaption>
-        <div class="paybank" id="payBank" hidden><span class="small">Or bank transfer</span><b id="payBankName"></b><span class="acct" id="payAcct"></span><button class="btn" type="button" id="payCopy">Copy account number</button></div>
+        <img id="payQr" alt="InstaPay QR code for paying Creative Vibe" width="772" height="1005">
+        <figcaption><b id="payName"></b><span class="small" id="payVia"></span><span class="paycheck">Check that this name shows in your app before you confirm.</span></figcaption>
+        <div class="payacts" id="payActs" hidden>
+          <a class="btn blue" id="paySave" href="#" download="creative-vibe-payment-qr.png">Save QR image</a>
+          <p class="small">Paying from this phone? Save the QR, then in GCash, Maya or your bank app open Scan or Pay QR and choose the image from your gallery. <a id="payOpen" href="#" target="_blank" rel="noopener">Open full size</a></p>
+        </div>
+        <div class="paybank" id="payBank" hidden><span class="small">Or bank transfer</span><b id="payBankName"></b><span class="acct" id="payAcct"></span><button class="btn" type="button" id="payCopy">Copy account number</button><span class="small" id="payCopied" aria-live="polite"></span></div>
       </figure>
-      <ol class="paysteps">
-        <li><b>Get your confirmed price.</b> Send your brief. We reply with the final amount, rights and delivery date.</li>
-        <li><b>Scan and pay the exact amount.</b> Open GCash, Maya or your bank app, scan the code and check that the account name matches before you confirm.</li>
-        <li><b>Upload your receipt.</b> Use the form below to send your receipt screenshot and reference number. You can also email it to royal1litre@gmail.com or text it to 0936 840 4498.</li>
-        <li><b>We start your video.</b> You get an invoice, and your ad arrives in 2–3 business days.</li>
-      </ol>
-    </div>
-    <p class="small" id="payNote" style="margin-top:18px"></p>
-    <div class="card receipt" id="receipt" hidden>
-      <h3>Upload your receipt</h3>
-      <p class="small">Takes a minute. We check it and confirm your order by email or text, usually the same day.</p>
-      <div id="receiptBox"></div>
-      <p class="small">Form not loading? <a id="receiptLink" href="#" target="_blank" rel="noopener">Open the receipt form</a></p>
+      <div class="paymain">
+        <ol class="paysteps">
+          <li><b>Get your confirmed price.</b> <a href="#quote">Send your brief</a>. We reply with the final amount, rights and delivery date.</li>
+          <li><b>Scan and pay the exact amount.</b> Open GCash, Maya or your bank app, scan the code and check that the account name matches before you confirm.</li>
+          <li><b>Upload your receipt.</b> Use the <a href="#receipt">receipt form below</a> to send your screenshot and reference number. You can also email it to royal1litre@gmail.com or text it to 0936 840 4498.</li>
+          <li><b>We start your video.</b> You get an invoice, and your ad arrives in 2–3 business days.</li>
+        </ol>
+        <p class="small" id="payNote"></p>
+        <div class="card receipt" id="receipt" hidden>
+          <span class="tag">Step 3</span>
+          <h3>Upload your receipt</h3>
+          <p class="small">Takes a minute. We check it and confirm your order by email or text, usually the same day.</p>
+          <div id="receiptBox"></div>
+          <p class="small">Form not loading? <a id="receiptLink" href="#" target="_blank" rel="noopener">Open the receipt form</a></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -407,7 +414,7 @@
         <p class="small">AI video ads for Cagayan de Oro businesses. Cagayan de Oro City, Philippines.</p>
       </div>
       <div><h4>Services</h4><a href="#pricing">Pilot Ad</a><a href="#pricing">Vibe Packs</a><a href="#campaigns">Campaigns</a><a href="#pricing">Ad + Page</a></div>
-      <div><h4>Company</h4><a href="#work">Our work</a><a href="testimonials.html">Client reviews</a><a href="#how">How it works</a><a href="#pricing">Vibe Club Annual</a><a href="#faq">FAQ</a></div>
+      <div><h4>Company</h4><a href="#work">Our work</a><a href="testimonials.html">Client reviews</a><a href="#how">How it works</a><a href="#pricing">Vibe Club Annual</a><a href="#pay">How to pay</a><a href="#faq">FAQ</a></div>
       <div><h4>Contact</h4><a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a><a href="tel:+639368404498">0936 840 4498</a></div>
     </div>
     <p class="small legal">We don't promise sales or virality; results depend on your offer and ad spend. AI-generated content is labelled where platforms require it.</p>
