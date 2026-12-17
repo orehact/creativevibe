@@ -53,6 +53,12 @@ window.VIBE_CONTENT = {
     receiptForm: "1WKE41"         // Tally form ID for receipt uploads (tally.so/r/1WKE41)
   },
 
+  messenger: {
+    // Your Facebook Page Messenger link, e.g. "https://m.me/YourPageName". Leave "" until you have it.
+    // While empty, the quote builder hides its "Send on Messenger" button ("Copy my brief" still works).
+    url: ""
+  },
+
   booking: {
     // Your scheduling link. Leave "" until you have one. Accepted links:
     //   Calendly ........ https://calendly.com/your-name/15min

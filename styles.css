@@ -344,3 +344,10 @@ footer a:hover{color:var(--ink)}
 .qsum b{font-size:15.5px}
 .qsum span{font-size:13.5px;color:var(--soft)}
 .chk input:disabled + label{cursor:default}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.quote .qsend{justify-content:flex-start}
+.quote .qhint{color:#c9c9d6;margin:8px 0 14px}
+.quote .qcopy{display:grid;gap:6px;margin-top:10px;font-size:14px;color:#d6d6e0}
+.quote .qcopy textarea{width:100%;font:13.5px/1.45 Inter,sans-serif;border-radius:12px;padding:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;resize:vertical}
+.quote .qcopy[hidden]{display:none}
+@media(max-width:480px){.quote .qsend .btn{flex:1 1 100%}}

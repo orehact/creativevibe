@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217b">
+<link rel="stylesheet" href="styles.css?v=20261217c">
 </head>
 <body>
 
@@ -340,7 +340,7 @@
   <div class="wrap">
     <div class="eyebrow">Get a quote</div>
     <h2>Build your quote</h2>
-    <p class="lead">Pick what you need and see the estimate. Then email your brief to us, or copy it and text it to 0936 840 4498.</p>
+    <p class="lead">Pick what you need and see the estimate. Then send your brief in one tap, or copy it and message us on Messenger.</p>
     <div class="qgrid">
       <div class="card">
         <form id="brief" autocomplete="on">
@@ -385,7 +385,7 @@
           <div class="chk"><input id="cut" type="checkbox"><label for="cut" id="cutLbl">Add a 15-second cut-down (+₱699 per video)</label></div>
           <div class="chk" data-qreg hidden><input id="member" type="checkbox"><label for="member">I'm a Vibe Club member</label></div>
           <label for="biz">Business name
-            <input id="biz" type="text" placeholder="e.g. Kape sa Divisoria">
+            <input id="biz" type="text" maxlength="80" placeholder="e.g. Kape sa Divisoria">
           </label>
           <label for="plat">Where you'll post
             <select id="plat">
@@ -396,7 +396,7 @@
             </select>
           </label>
           <label class="full" for="prod">Product and goal
-            <textarea id="prod" placeholder="e.g. New iced coffee, want more orders before payday"></textarea>
+            <textarea id="prod" maxlength="500" placeholder="e.g. New iced coffee, want more orders before payday"></textarea>
           </label>
           <label for="due">Needed by
             <input id="due" type="date">
@@ -411,9 +411,12 @@
           <dt>Pack units if paid with credits</dt><dd id="units">0</dd>
           <dt>Typical delivery</dt><dd id="days">2–3 business days</dd>
         </dl>
-        <div class="cta"><a class="btn blue" id="mail" href="mailto:royal1litre@gmail.com">Send by email</a><button class="btn" type="button" id="copy">Copy my brief</button></div>
-        <div id="copied"></div>
-        <p style="margin:8px 0 0">Email: royal1litre@gmail.com<br>Call or text: <a href="tel:+639368404498">0936 840 4498</a></p>
+        <div class="cta qsend"><button class="btn blue" type="button" id="send">Send my brief</button></div>
+        <p class="small qhint">Opens a short form; we reply to confirm price and timeline before you pay.</p>
+        <div class="cta qsend"><button class="btn" type="button" id="copy">Copy my brief</button><a class="btn" id="msgr" href="#" target="_blank" rel="noopener" hidden>Send on Messenger<span class="vh"> (opens in a new tab)</span></a></div>
+        <p class="small qhint" id="msgrHint" hidden>Paste your brief in the chat.</p>
+        <div id="copied" role="status" aria-live="polite"></div>
+        <label class="qcopy" for="briefText" hidden>Your brief (select and copy it)<textarea id="briefText" readonly rows="8"></textarea></label>
         <p class="bkq" data-book hidden>Not sure what to pick? <a href="#book">Book a free 15-minute call</a></p>
         <p class="small" style="color:#b9b9c6;margin-top:14px">Estimate only. We confirm the final price, rights and timeline before you pay. Launch prices for 2027. <a href="#pay">How to pay</a></p>
       </div>
@@ -556,8 +559,8 @@
   </div>
 </footer>
 
-<script src="content.js?v=20261217b"></script>
-<script src="render.js?v=20261217b"></script>
+<script src="content.js?v=20261217c"></script>
+<script src="render.js?v=20261217c"></script>
 <script>
 {
   const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
@@ -595,6 +598,8 @@
   // (render.js switches it to nextPrice at endsAt). Regular mode is the rate-card builder.
   const pilotPrice = () => window.vibePilotPrice ? window.vibePilotPrice() : +((window.VIBE_CONTENT || {}).pilot || {}).price || 0;
   const isPilot = () => $('modePilot').checked;
+  // Free-text fields go into the brief as one compact line (the Tally link carries the brief in its URL).
+  const field = (id, max) => ($(id).value.replace(/\s+/g, ' ').trim().slice(0, max) || '-');
   // Each mode keeps its own voice-over and cut-down choices; both start as today's defaults.
   const keep = {pilot: {cut: false}, regular: {cut: false, voice: true}};
   let shown = null;
@@ -631,14 +636,19 @@
     lastText = [
       'Hi Creative Vibe! Here is my video brief:',
       'Order: Pilot Ad (first-time client)',
-      'Business: ' + ($('biz').value || '-'),
-      'Product and goal: ' + ($('prod').value || '-'),
-      'Video: 1 x 30s product ad, ' + $('lang').value + ' voice-over included' + (cut ? ', plus a 15s cut-down' : ''),
+      'Business: ' + field('biz', 80),
+      'Product and goal: ' + field('prod', 500),
+      'Video: 1 x 30s, Product ad',
+      'Language: ' + $('lang').value + ', voice-over included',
+      '15s cut-down: ' + (cut ? 'yes' : 'no'),
+      'Club member: n/a (Pilot)',
       'Posting on: ' + $('plat').value,
       'Needed by: ' + ($('due').value || 'flexible'),
-      'Pilot estimate from website: ' + peso(total) + (cut ? ' (Pilot Ad ' + peso(pilotPrice()) + ' + 15s cut-down ' + peso(699) + ')' : ' (Pilot Ad)'),
+      'Estimate: ' + peso(total) + (cut ? ' (Pilot Ad ' + peso(pilotPrice()) + ' + 15s cut-down ' + peso(699) + ')' : ' (Pilot Ad)'),
+      'Per video: ' + peso(total),
+      'Pack units: Pilot, credited toward a pack within 30 days',
+      'Delivery: ' + $('days').textContent,
     ].join('\n');
-    $('mail').href = 'mailto:royal1litre@gmail.com?subject=' + encodeURIComponent('Pilot Ad brief: ' + ($('biz').value || 'new client')) + '&body=' + encodeURIComponent(lastText);
   }
 
   function calc() {
@@ -657,15 +667,20 @@
     const styleName = $('style').selectedOptions[0].textContent;
     lastText = [
       'Hi Creative Vibe! Here is my video brief:',
-      'Business: ' + ($('biz').value || '-'),
-      'Product and goal: ' + ($('prod').value || '-'),
-      'Videos: ' + q + ' x ' + d + 's, ' + styleName + ($('voice').checked ? ', with ' + $('lang').value + ' voice-over' : ', ' + $('lang').value + ' captions') + ($('cut').checked ? ', plus a 15s cut-down each' : ''),
+      'Order: Regular videos',
+      'Business: ' + field('biz', 80),
+      'Product and goal: ' + field('prod', 500),
+      'Videos: ' + q + ' x ' + d + 's, ' + styleName,
+      'Language: ' + $('lang').value + ($('voice').checked ? ', with voice-over' : ', captions only (no voice-over)'),
+      '15s cut-down: ' + ($('cut').checked ? 'yes, one per video' : 'no'),
+      'Club member: ' + ($('member').checked ? 'yes' : 'no'),
       'Posting on: ' + $('plat').value,
       'Needed by: ' + ($('due').value || 'flexible'),
-      'Club member: ' + ($('member').checked ? 'yes' : 'no'),
-      'Estimate from website: ' + peso(total) + ' (' + peso(per) + ' per video)',
+      'Estimate: ' + peso(total),
+      'Per video: ' + peso(per),
+      'Pack units: ' + $('units').textContent,
+      'Delivery: ' + $('days').textContent,
     ].join('\n');
-    $('mail').href = 'mailto:royal1litre@gmail.com?subject=' + encodeURIComponent('Video brief: ' + ($('biz').value || 'new client')) + '&body=' + encodeURIComponent(lastText);
   }
 
   $('modePilot').addEventListener('change', () => setMode(true));
@@ -677,13 +692,61 @@
   $('brief').addEventListener('input', calc);
   $('brief').addEventListener('change', calc);
   $('brief').addEventListener('submit', e => e.preventDefault());
+
+  // Send my brief: Tally popup form laALbp with the brief in its hidden field "brief".
+  // Tally emails each submission to us. If Tally's script is blocked or still loading,
+  // the same form opens in a new tab with the brief in the link.
+  const BRIEF_FORM = 'laALbp';
+  const TALLY_JS = 'https://tally.so/widgets/embed.js';
+  if (!document.querySelector('script[src="' + TALLY_JS + '"]')) {
+    const s = document.createElement('script');
+    s.src = TALLY_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  $('send').addEventListener('click', () => {
+    calc();
+    if (window.Tally && typeof Tally.openPopup === 'function') {
+      Tally.openPopup(BRIEF_FORM, {layout: 'modal', width: 560, autoClose: 3000, hiddenFields: {brief: lastText}});
+    } else {
+      window.open('https://tally.so/r/' + BRIEF_FORM + '?brief=' + encodeURIComponent(lastText), '_blank', 'noopener');
+    }
+  });
+
+  // Send on Messenger: shown only when content.js → messenger.url is a Messenger or Facebook link.
+  const msgrUrl = (() => {
+    let u;
+    try { u = new URL(String(((window.VIBE_CONTENT || {}).messenger || {}).url || '').trim()); } catch (e) { return ''; }
+    const hosts = ['m.me', 'messenger.com', 'www.messenger.com', 'facebook.com', 'www.facebook.com', 'm.facebook.com', 'web.facebook.com'];
+    return u.protocol === 'https:' && !u.username && !u.password && hosts.includes(u.hostname.toLowerCase()) ? u.href : '';
+  })();
+  if (msgrUrl) {
+    $('msgr').href = msgrUrl;
+    $('msgr').hidden = false;
+    $('msgrHint').hidden = false;
+  }
+
+  // Copy my brief: clipboard API, then the older execCommand copy, then show the text to copy by hand.
   $('copy').addEventListener('click', async () => {
     calc();
-    try {
-      await navigator.clipboard.writeText(lastText);
-      $('copied').textContent = 'Brief copied. Paste it into an email or a text to 0936 840 4498.';
-    } catch (err) {
-      $('copied').textContent = 'Copy was blocked by your browser. Select the fields and copy them manually.';
+    $('copied').textContent = '';
+    let ok = false;
+    try { await navigator.clipboard.writeText(lastText); ok = true; } catch (err) {
+      const t = document.createElement('textarea');
+      t.value = lastText; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove();
+      $('copy').focus();
+    }
+    const box = $('briefText').parentElement;
+    if (ok) {
+      box.hidden = true;
+      $('copied').textContent = msgrUrl ? 'Copied! Now tap Send on Messenger and paste it in the chat.' : 'Copied! Paste it into your message to us.';
+    } else {
+      $('briefText').value = lastText;
+      box.hidden = false;
+      $('briefText').select();
+      $('copied').textContent = 'Your browser blocked copying. Select the brief below and copy it.';
     }
   });
   setMode(isPilot());
