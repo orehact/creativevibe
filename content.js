@@ -1,5 +1,5 @@
 /*
-  CREATIVEVIBE — WEBSITE CONTENT
+  CREATIVE VIBE — WEBSITE CONTENT
   Edit this file to add your sample videos and customer testimonials.
   Full steps are in HOW-TO-ADD-CONTENT.md.
 
