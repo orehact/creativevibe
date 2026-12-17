@@ -21,8 +21,8 @@ window.VIBE_CONTENT = {
     //   business: "Client or brand name",
     //   category: "Food",                 // Food, Fashion, Beauty, Retail, E-commerce...
     //   language: "Bisaya",               // Bisaya, Taglish or English
-    //   length: "10s",
-    //   video: "videos/iced-coffee-10s.mp4",
+    //   length: "30s",
+    //   video: "videos/iced-coffee-30s.mp4",
     //   cover: "videos/iced-coffee-cover.jpg", // optional, remove line if none
     //   vertical: true                    // true for 9:16, false for 1:1 or 16:9
     // },
