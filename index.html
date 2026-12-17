@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Creative Vibe</title>
-<meta name="claude:search" content="Landing page for an AI video ad studio in Cagayan de Oro that turns product photos into short ads with Bisaya, Taglish or English voice-overs. Visitors watch sample ads, read client reviews, compare prices for pilot ads, video packs, campaigns and an annual membership, and estimate a quote. Clean white product-page style with a dark glowing hero, blue pill buttons and dark mock-up cards.">
+<title>Creative Vibe | AI Video Ads in Cagayan de Oro</title>
+<meta name="description" content="AI-assisted product video ads for small businesses in Cagayan de Oro. Bisaya, Taglish or English voice-over, flexible video packages and quotes.">
+<link rel="canonical" href="https://orehact.github.io/creativevibe/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creative Vibe | AI Video Ads in Cagayan de Oro">
+<meta property="og:description" content="AI-assisted product video ads for small businesses in Cagayan de Oro. Bisaya, Taglish or English voice-over, flexible video packages and quotes.">
+<meta property="og:url" content="https://orehact.github.io/creativevibe/">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217c">
+<link rel="stylesheet" href="styles.css?v=20261217-launch1">
 </head>
 <body>
 
@@ -22,7 +29,7 @@
       <a href="testimonials.html">Reviews</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn blue" href="#quote">Get a quote</a>
+    <details class="mobile-nav"><summary aria-label="Navigation menu">Menu</summary><div><a href="#work">Our work</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="testimonials.html">Reviews</a><a href="#faq">FAQ</a></div></details><a class="btn blue" href="#quote">Get a quote</a>
   </div>
 </nav>
 
@@ -96,13 +103,13 @@
   </div>
 </header>
 
-<section class="band center" id="work" data-hide-empty>
+<section class="band center" id="work">
   <div class="wrap">
     <div class="eyebrow">Our work</div>
-    <h2>Sample ads we&#39;ve made</h2>
-    <p class="lead">Real videos made for real products. Tap any video to play it.</p>
+    <h2>Video styles for your business</h2>
+    <p class="lead">Explore our video styles. Playable samples will appear as they are added.</p>
     <div class="filters" id="filters"></div>
-    <div class="reels" id="samples"></div>
+    <div class="reels" id="samples"></div><div class="concept-grid" id="portfolioTypes"></div>
     <div class="cta" style="margin-top:32px"><a class="btn blue" href="#quote">Get one for your business</a></div>
   </div>
 </section>
@@ -228,7 +235,7 @@
           <li>One consolidated revision</li>
           <li>A private download link</li>
           <li>Ready in 2–3 business days</li>
-          <li>The full Pilot price counts toward a Vibe Pack bought within 30 days</li>
+          <li>The full Pilot Ad base price counts toward a Vibe Pack bought within 30 days</li>
         </ul>
       </div>
       <div class="card send">
@@ -281,7 +288,7 @@
           <li>Priority queue, member prices locked for the year</li>
           <li>No auto-renewal: we remind you 30 days before it ends</li>
         </ul>
-        <a class="btn" href="#quote" data-quote="regular">Join the Club</a>
+        <a class="btn" href="#quote" data-quote="club">Join the Club</a>
       </div>
       <div class="card plan">
         <span class="tag">Video + website</span>
@@ -294,7 +301,7 @@
           <li>Meta Pixel set up and a first-year .com domain</li>
           <li>Optional care plan ₱999/month</li>
         </ul>
-        <a class="btn" href="#quote" data-quote="regular">Ask about the bundle</a>
+        <a class="btn" href="#quote" data-quote="bundle">Ask about the bundle</a>
       </div>
     </div>
 
@@ -307,7 +314,7 @@
             <tbody id="rateRows"></tbody>
           </table>
         </div>
-        <p class="small" style="margin-top:12px">15-second cut-downs and 6-second hook variations are re-edits of a 30- or 60-second video you already ordered. Every video includes 1080p export, licensed music, basic branding and one revision. Multi-scene, character or CGI work is quoted separately.</p>
+        <p class="small" style="margin-top:12px">15-second cut-downs and 6-second hook variations are re-edits of a 30- or 60-second video you already ordered. Standard videos include 1080p export, licensed music, basic branding and one revision. Regular video voice-over costs ₱299 per video; Pilot voice-over is included. Multi-scene, character or CGI work is quoted separately.</p>
       </div>
       <div class="card">
         <h3>Vibe Packs</h3>
@@ -319,7 +326,7 @@
 
     <div class="stat dark">
       <div class="big">₱0</div>
-      <p style="color:#d6d6e0">Monthly fees required. Pay per video, or buy a pack whose paid credits never expire.</p>
+      <p style="color:#d6d6e0">No mandatory monthly fees. Pay per video, or buy a pack whose paid credits never expire.</p>
       <a class="btn" href="#quote" data-quote="regular">Build your quote</a>
     </div>
   </div>
@@ -340,23 +347,31 @@
   <div class="wrap">
     <div class="eyebrow">Get a quote</div>
     <h2>Build your quote</h2>
-    <p class="lead">Pick what you need and see the estimate. Then send your brief in one tap, or copy it and message us on Messenger.</p>
+    <p class="lead">Pick what you need and see the estimate. Then send your brief in one tap, or copy it and send it by email or your preferred messaging app.</p>
     <div class="qgrid">
       <div class="card">
         <form id="brief" autocomplete="on">
           <fieldset class="qmode">
             <legend>What would you like?</legend>
-            <div class="seg">
-              <input type="radio" name="qmode" id="modePilot" value="pilot" checked>
-              <label for="modePilot"><b>Pilot Ad</b><span>first-time clients</span></label>
-              <input type="radio" name="qmode" id="modeReg" value="regular">
-              <label for="modeReg"><b>Regular videos</b><span>any length or style</span></label>
-            </div>
+            <label for="service" class="full"><select id="service">
+<option value="pilot">Pilot Ad — first-time clients</option>
+<option value="regular">Regular videos</option>
+<option value="club">Vibe Club Annual — ₱2,499</option>
+<option value="pack0">Starter Pack — 3 credits</option>
+<option value="pack1">Growth Pack — 6 credits</option>
+<option value="pack2">Business Pack — 12 credits</option>
+<option value="camp0">Restaurant campaign</option>
+<option value="camp1">Product launch campaign</option>
+<option value="camp2">Fashion collection campaign</option>
+<option value="camp3">TikTok Shop / e-commerce campaign</option>
+<option value="bundle">Ad + Page bundle — ₱11,997</option>
+</select></label>
           </fieldset>
           <div class="qsum" data-qpilot>
             <b>1 × 30-second product ad</b>
             <span>UGC-style, cinematic and CGI videos are quoted separately: choose Regular videos for those.</span>
           </div>
+          <div class="qsum" id="packageSummary" hidden><b id="packageName"></b><span id="packageDetail"></span></div>
           <label for="dur" data-qreg hidden>Video length
             <select id="dur">
               <option value="30">30 seconds</option>
@@ -372,7 +387,7 @@
             </select>
           </label>
           <label for="qty" data-qreg hidden>How many videos
-            <input id="qty" type="number" min="1" max="50" value="3" inputmode="numeric">
+            <input id="qty" type="number" min="1" max="50" value="1" inputmode="numeric">
           </label>
           <label for="lang">Language
             <select id="lang">
@@ -381,11 +396,11 @@
               <option>English</option>
             </select>
           </label>
-          <div class="chk"><input id="voice" type="checkbox" checked><label for="voice" id="voiceLbl">AI voice-over (+₱299 per video)</label></div>
-          <div class="chk"><input id="cut" type="checkbox"><label for="cut" id="cutLbl">Add a 15-second cut-down (+₱699 per video)</label></div>
+          <div class="chk" data-qbasic><input id="voice" type="checkbox" checked><label for="voice" id="voiceLbl">AI voice-over (+₱299 per video)</label></div>
+          <div class="chk" data-qbasic><input id="cut" type="checkbox"><label for="cut" id="cutLbl">Add a 15-second cut-down (+₱699 per video)</label></div>
           <div class="chk" data-qreg hidden><input id="member" type="checkbox"><label for="member">I'm a Vibe Club member</label></div>
           <label for="biz">Business name
-            <input id="biz" type="text" maxlength="80" placeholder="e.g. Kape sa Divisoria">
+            <input id="biz" type="text" required maxlength="80" placeholder="e.g. Kape sa Divisoria">
           </label>
           <label for="plat">Where you'll post
             <select id="plat">
@@ -396,7 +411,7 @@
             </select>
           </label>
           <label class="full" for="prod">Product and goal
-            <textarea id="prod" maxlength="500" placeholder="e.g. New iced coffee, want more orders before payday"></textarea>
+            <textarea id="prod" required maxlength="500" placeholder="e.g. New iced coffee, want more orders before payday"></textarea>
           </label>
           <label for="due">Needed by
             <input id="due" type="date">
@@ -407,13 +422,13 @@
         <div>Estimated total</div>
         <div class="big" id="total">₱0</div>
         <dl>
-          <dt>Per video</dt><dd id="per">₱0</dd>
+          <dt id="perLabel">Per video</dt><dd id="per">₱0</dd>
           <dt>Pack units if paid with credits</dt><dd id="units">0</dd>
           <dt>Typical delivery</dt><dd id="days">2–3 business days</dd>
         </dl>
         <div class="cta qsend"><button class="btn blue" type="button" id="send">Send my brief</button></div>
-        <p class="small qhint">Opens a short form; we reply to confirm price and timeline before you pay.</p>
-        <div class="cta qsend"><button class="btn" type="button" id="copy">Copy my brief</button><a class="btn" id="msgr" href="#" target="_blank" rel="noopener" hidden>Send on Messenger<span class="vh"> (opens in a new tab)</span></a></div>
+        <p class="small qhint">Opens a Tally form. Your brief is passed to Tally; avoid confidential information. See our <a href="privacy.html">privacy notice</a>. We reply to confirm price and timeline before you pay.</p>
+        <div class="cta qsend"><button class="btn" type="button" id="copy">Copy my brief</button><a class="btn" id="emailBrief" href="mailto:royal1litre@gmail.com">Email brief</a><a class="btn" id="msgr" href="#" target="_blank" rel="noopener" hidden>Send on Messenger<span class="vh"> (opens in a new tab)</span></a></div>
         <p class="small qhint" id="msgrHint" hidden>Paste your brief in the chat.</p>
         <div id="copied" role="status" aria-live="polite"></div>
         <label class="qcopy" for="briefText" hidden>Your brief (select and copy it)<textarea id="briefText" readonly rows="8"></textarea></label>
@@ -473,15 +488,15 @@
       <div class="paymain">
         <ol class="paysteps">
           <li><b>Get your confirmed price.</b> <a href="#quote">Send your brief</a>. We reply with the final amount, rights and delivery date.</li>
-          <li><b>Scan and pay the exact amount.</b> Open GCash, Maya or your bank app, scan the code and check that the account name matches before you confirm.</li>
+          <li><b>Scan and pay the exact amount confirmed in your quote.</b> Open GCash, Maya or your bank app, scan the code and check that the account name matches before you confirm.</li>
           <li><b>Upload your receipt.</b> Use the <a href="#receipt">receipt form below</a> to send your screenshot and reference number. You can also email it to royal1litre@gmail.com or text it to 0936 840 4498.</li>
-          <li><b>We start your video.</b> You get an invoice, and your ad arrives in 2–3 business days.</li>
+          <li><b>We start your video.</b> You get an invoice and your confirmed delivery timeline.</li>
         </ol>
         <p class="small" id="payNote"></p>
         <div class="card receipt" id="receipt" hidden>
           <span class="tag">Step 3</span>
           <h3>Upload your receipt</h3>
-          <p class="small">Takes a minute. We check it and confirm your order by email or text, usually the same day.</p>
+          <p class="small">Use the amount on your confirmed quote. Choose QR Ph for GoTyme QR payments; if a service price in the form is outdated, choose Other and enter the actual confirmed amount. Contact us before using another payment method.</p>
           <div id="receiptBox"></div>
           <p class="small">Form not loading? <a id="receiptLink" href="#" target="_blank" rel="noopener">Open the receipt form</a></p>
         </div>
@@ -514,7 +529,7 @@
     <details><summary>Who owns the video?</summary><p>You get full rights to use the delivered video for your business. Purely AI-generated parts may not be protected by copyright, so we assign you the parts we make by hand: the script, edit and voice-over.</p></details>
     <details><summary>What do I need to send?</summary><p>Clear product photos or footage, your logo, your offer and call-to-action, where you'll post, and any references you like. You confirm you have permission for all logos, photos and people shown.</p></details>
     <details><summary>Can you guarantee sales?</summary><p>No one honestly can. We promise well-made, on-time ads built around your goal, and we'll help you test new hooks and variations.</p></details>
-    <details><summary>How do I pay?</summary><p>Scan our QR Ph code (see <a href="#pay">How to pay</a>) with GCash, Maya or your bank app, or pay by bank transfer. Pilot Ads, Club and packs are paid upfront; campaigns are 50% to book and 50% before final files. You get an invoice for every order.</p></details>
+    <details><summary>How do I pay?</summary><p>Scan our QR Ph code (see <a href="#pay">How to pay</a>) with GCash, Maya or your bank app, or use another payment method only if confirmed with us. Pilot Ads, Club and packs are paid upfront; campaigns are 50% to book and 50% before final files. You get an invoice for every order.</p></details>
   </div>
 </section>
 
@@ -554,13 +569,13 @@
       <div><h4>Services</h4><a href="#pricing">Pilot Ad</a><a href="#pricing">Vibe Packs</a><a href="#campaigns">Campaigns</a><a href="#pricing">Ad + Page</a></div>
       <div><h4>Company</h4><a href="#work">Our work</a><a href="testimonials.html">Client reviews</a><a href="#how">How it works</a><a href="#pricing">Vibe Club Annual</a><a href="#book" data-book hidden>Book a call</a><a href="#pay">How to pay</a><a href="#faq">FAQ</a></div>
       <div><h4>Contact</h4><a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a><a href="tel:+639368404498">0936 840 4498</a></div>
-    </div>
+    <div><h4>Policies</h4><a href="privacy.html">Privacy notice</a><a href="terms.html">Service terms</a></div></div>
     <p class="small legal">We don't promise sales or virality; results depend on your offer and ad spend. AI-generated content is labelled where platforms require it.</p>
   </div>
 </footer>
 
-<script src="content.js?v=20261217c"></script>
-<script src="render.js?v=20261217c"></script>
+<script src="content.js?v=20261217-launch1"></script>
+<script src="render.js?v=20261217-launch1"></script>
 <script>
 {
   const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
@@ -578,8 +593,8 @@
     {n: 'Growth', u: 6, p: 13799},
     {n: 'Business', u: 12, p: 24999},
   ];
-  document.getElementById('packs').innerHTML = packs.map(k =>
-    `<div class="pk"><div>${k.n}<span class="small">${k.u} videos · ${peso(k.p / k.u)} each</span></div><span class="bar" style="width:${k.u / 12 * 100}%"></span><span class="tot">${peso(k.p)}</span></div>`).join('');
+  document.getElementById('packs').innerHTML = packs.map((k,i) =>
+    `<div class="pk"><div>${k.n}<span class="small">${k.u} videos · ${peso(k.p / k.u)} each</span></div><span class="bar" style="width:${k.u / 12 * 100}%"></span><span class="tot">${peso(k.p)}</span><a href="#quote" data-quote="pack${i}" class="pack-choose">Choose ${k.n}</a></div>`).join('');
 
   const camps = [
     {n: 'Restaurant', p: 6997, i: ['Two 30-second food ads from your real dishes', 'Three 15-second cut-downs', 'Captions in Bisaya or Taglish']},
@@ -587,8 +602,8 @@
     {n: 'Fashion collection', p: 10997, i: ['One 60-second hero commercial', 'Two 30-second promos', 'Three AI lifestyle visuals']},
     {n: 'TikTok Shop / e-commerce', p: 9997, i: ['Three 30-second ads', 'Six hook variations', 'Campaign copy']},
   ];
-  document.getElementById('campCards').innerHTML = camps.map(c =>
-    `<div class="card camp"><h3>${c.n}</h3><div class="price">${peso(c.p)}</div><div class="per">Starting price</div><ul class="ticks">${c.i.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('campCards').innerHTML = camps.map((c,i) =>
+    `<div class="card camp"><h3>${c.n}</h3><div class="price">${peso(c.p)}</div><div class="per">Starting price</div><ul class="ticks">${c.i.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn" href="#quote" data-quote="camp${i}">Request this campaign</a></div>`).join('');
 
   const $ = id => document.getElementById(id);
   const unitMap = {30: 1, 60: 2};
@@ -597,32 +612,34 @@
   // Pilot Ad mode: one 30s product ad, voice-over included, price from content.js → pilot
   // (render.js switches it to nextPrice at endsAt). Regular mode is the rate-card builder.
   const pilotPrice = () => window.vibePilotPrice ? window.vibePilotPrice() : +((window.VIBE_CONTENT || {}).pilot || {}).price || 0;
-  const isPilot = () => $('modePilot').checked;
+  const getMode = () => $('service').value;
+  const isPilot = () => getMode() === 'pilot';
+  const packageFor = mode => mode === 'club' ? {n:'Vibe Club Annual',p:2499,detail:'One 30-second welcome video, 12 months of member rates and priority queue.',u:'Not a credit pack',days:'Confirm welcome video timeline'} : mode === 'bundle' ? {n:'Ad + Page bundle',p:11997,detail:'Three 30-second ads and one landing page; first-year .com domain and Meta Pixel setup.',u:'Not a credit pack',days:'Confirm project timeline'} : mode.startsWith('pack') ? {...packs[+mode.slice(4)],detail:'Prepaid 30-second standard video credits; 60-second videos use two units.',days:'Per video: 2–3 business days'} : mode.startsWith('camp') ? {...camps[+mode.slice(4)],detail:camps[+mode.slice(4)].i.join(' · '),u:'Campaign package',days:'5–7 business days',starting:true} : null;
   // Free-text fields go into the brief as one compact line (the Tally link carries the brief in its URL).
   const field = (id, max) => ($(id).value.replace(/\s+/g, ' ').trim().slice(0, max) || '-');
   // Each mode keeps its own voice-over and cut-down choices; both start as today's defaults.
   const keep = {pilot: {cut: false}, regular: {cut: false, voice: true}};
   let shown = null;
 
-  function setMode(pilot) {
-    if (pilot !== isPilot()) {
-      $(pilot ? 'modePilot' : 'modeReg').checked = true;
-    }
-    const mode = pilot ? 'pilot' : 'regular';
-    const v = $('voice'), c = $('cut');
-    if (shown && shown !== mode) {
-      keep[shown].cut = c.checked;
-      if (shown === 'regular') keep.regular.voice = v.checked;
-      c.checked = keep[mode].cut;
-      if (mode === 'regular') v.checked = keep.regular.voice;
-    }
-    shown = mode;
-    document.querySelectorAll('[data-qreg]').forEach(el => { el.hidden = pilot; });
-    document.querySelectorAll('[data-qpilot]').forEach(el => { el.hidden = !pilot; });
-    if (pilot) v.checked = true;
-    v.disabled = pilot;
-    $('voiceLbl').textContent = pilot ? 'Voice-over included' : 'AI voice-over (+₱299 per video)';
-    $('cutLbl').textContent = pilot ? 'Add a 15-second cut-down (+₱699)' : 'Add a 15-second cut-down (+₱699 per video)';
+  function setMode(mode) {
+    if (![...$('service').options].some(o=>o.value===mode)) mode='regular';
+    $('service').value=mode;
+    const pilot=mode==='pilot', regular=mode==='regular', basic=pilot||regular;
+    const v=$('voice'), c=$('cut');
+    if (shown && shown!==mode && keep[shown]) {keep[shown].cut=c.checked;if(shown==='regular')keep.regular.voice=v.checked;}
+    if (shown!==mode && keep[mode]) {c.checked=keep[mode].cut;if (regular)v.checked=keep.regular.voice;}
+    shown=mode;
+    document.querySelectorAll('[data-qreg]').forEach(el=>el.hidden=!regular);
+    document.querySelectorAll('[data-qpilot]').forEach(el=>el.hidden=!pilot);
+    document.querySelectorAll('[data-qbasic]').forEach(el=>el.hidden=!basic);
+    const pkg=packageFor(mode);
+    $('packageSummary').hidden=!pkg;
+    if(pkg){$('packageName').textContent=pkg.n;$('packageDetail').textContent=pkg.detail;}
+    if(pilot)v.checked=true;
+    v.disabled=!regular;
+    $('voiceLbl').textContent=pilot?'Voice-over included':'AI voice-over (+₱299 per video)';
+    $('cutLbl').textContent=pilot?'Add a 15-second cut-down (+₱699)':'Add a 15-second cut-down (+₱699 per video)';
+    $('perLabel').textContent=basic?'Per video':'Package price';
     calc();
   }
 
@@ -653,6 +670,8 @@
 
   function calc() {
     if (isPilot()) return calcPilot();
+    const pkg=packageFor(getMode());
+    if(pkg){const amount=(pkg.starting?'From ':'')+peso(pkg.p);$('total').textContent=amount;$('per').textContent=amount;$('units').textContent=typeof pkg.u==='number'?String(pkg.u):pkg.u;$('days').textContent=pkg.days;lastText=['Hi Creative Vibe! Here is my video brief:','Order: '+pkg.n,'Package: '+pkg.detail,'Business: '+field('biz',80),'Product and goal: '+field('prod',500),'Language: '+$('lang').value,'Posting on: '+$('plat').value,'Needed by: '+($('due').value||'flexible'),'Estimate: '+amount,'Delivery: '+pkg.days].join('\n');return;}
     const d = +$('dur').value, st = +$('style').value;
     const q = Math.min(50, Math.max(1, parseInt($('qty').value, 10) || 1));
     const r = rateFor(d);
@@ -683,12 +702,9 @@
     ].join('\n');
   }
 
-  $('modePilot').addEventListener('change', () => setMode(true));
-  $('modeReg').addEventListener('change', () => setMode(false));
-  document.addEventListener('vibe:pilotprice', calc);
-  // Links elsewhere on the page pick the matching quote mode (data-quote="pilot" or "regular")
-  document.querySelectorAll('a[href="#quote"][data-quote]').forEach(a =>
-    a.addEventListener('click', () => setMode(a.dataset.quote === 'pilot')));
+  $('service').addEventListener('change',()=>setMode(getMode()));
+  document.addEventListener('vibe:pilotprice',calc);
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-quote]');if(a)setMode(a.dataset.quote);});
   $('brief').addEventListener('input', calc);
   $('brief').addEventListener('change', calc);
   $('brief').addEventListener('submit', e => e.preventDefault());
@@ -704,6 +720,7 @@
     document.body.appendChild(s);
   }
   $('send').addEventListener('click', () => {
+    if (!$('brief').reportValidity()) return;
     calc();
     if (window.Tally && typeof Tally.openPopup === 'function') {
       Tally.openPopup(BRIEF_FORM, {layout: 'modal', width: 560, autoClose: 3000, hiddenFields: {brief: lastText}});
@@ -719,6 +736,8 @@
     const hosts = ['m.me', 'messenger.com', 'www.messenger.com', 'facebook.com', 'www.facebook.com', 'm.facebook.com', 'web.facebook.com'];
     return u.protocol === 'https:' && !u.username && !u.password && hosts.includes(u.hostname.toLowerCase()) ? u.href : '';
   })();
+  const email = document.getElementById('emailBrief');
+  if(email)email.addEventListener('click',e=>{if(!$('brief').reportValidity()){e.preventDefault();return;}calc();email.href='mailto:royal1litre@gmail.com?subject=Creative%20Vibe%20quote&body='+encodeURIComponent(lastText);});
   if (msgrUrl) {
     $('msgr').href = msgrUrl;
     $('msgr').hidden = false;
@@ -749,7 +768,8 @@
       $('copied').textContent = 'Your browser blocked copying. Select the brief below and copy it.';
     }
   });
-  setMode(isPilot());
+  setMode(getMode());
+  $('due').min=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
   // Price bar: show once the hero has scrolled away, hide while the quote builder,
   // booking, payment, final countdown card (#start) or footer is on screen, so it never covers them and two countdowns never show at once.
@@ -774,6 +794,7 @@
   }
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script src="analytics.js?v=20261217-launch1"></script>
 </body>
 </html>

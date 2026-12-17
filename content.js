@@ -47,11 +47,13 @@ window.VIBE_CONTENT = {
     qr: "videos/payment-qr.png",  // your QR Ph / InstaPay code
     accountName: "LECKY KARL ELLARINA", // name customers see when they scan
     via: "GoTyme Bank · InstaPay QR · scan with GCash, Maya or any bank app",
-    bank: "BPI",                  // bank for direct transfers
+    bank: "GoTyme Bank",                  // bank for direct transfers
     accountNumber: "",            // type your account number between the quotes
     note: "",                     // optional extra line
     receiptForm: "1WKE41"         // Tally form ID for receipt uploads (tally.so/r/1WKE41)
   },
+
+  analytics: { metaPixelId: "" }, // Add the verified Meta Pixel ID only after consent setup.
 
   messenger: {
     // Your Facebook Page Messenger link, e.g. "https://m.me/YourPageName". Leave "" until you have it.

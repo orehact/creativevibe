@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orehact.github.io/creativevibe/sitemap.xml
