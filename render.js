@@ -1,19 +1,8 @@
-/* Draws sample videos and testimonials from content.js. No need to edit this file. */
+/* Draws website prices (₱ / US$), the Pilot Ad price, reviews, payment and booking from content.js. No need to edit this file. */
 {
   const data = window.VIBE_CONTENT || {};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const samples = (data.samples || []).filter(s => s && s.video);
   const reviews = (data.testimonials || []).filter(t => t && t.permission === true && t.quote);
-
-  const reel = s => `
-    <figure class="reel${s.vertical === false ? ' wide' : ''}" data-cat="${esc(s.category)}">
-      <video src="${esc(s.video)}"${s.cover ? ` poster="${esc(s.cover)}"` : ''} controls playsinline preload="metadata"></video>
-      <figcaption>
-        <b>${esc(s.title)}</b>
-        ${s.business ? `<span class="small">${esc(s.business)}</span>` : ''}
-        <span class="pills">${[s.category, s.language, s.length].filter(Boolean).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</span>
-      </figcaption>
-    </figure>`;
 
   const initials = n => esc(String(n || '?').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase());
   const stars = r => r ? `<div class="stars" aria-label="${esc(r)} out of 5 stars">${'★'.repeat(Math.max(0, Math.min(5, r | 0)))}<span>${'★'.repeat(5 - Math.max(0, Math.min(5, r | 0)))}</span></div>` : '';
@@ -29,10 +18,54 @@
       ${t.service || t.date ? `<div class="pills">${[t.service, t.date].filter(Boolean).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>` : ''}
     </figure>`;
 
-  // Pilot price and countdown (content.js → pilot). One fixed end time for every visitor:
-  // nothing is stored per visitor. Before endsAt: [data-pilot-price] shows price, [data-pilot-before]
-  // (deadline lines, countdowns) shows. From endsAt: nextPrice everywhere, [data-pilot-before] hides,
+  // Website prices in ₱ or US$ (content.js → websitePrices). Founder decision 2026-12-18:
+  // ₱ for visitors whose browser time zone is Asia/Manila, US$ for everyone else.
+  // No cookies, no storage, no IP lookup, no location prompt: the choice lasts for this page view.
+  // Every [data-wp="key"] gets websitePrices[currency][key]. The HTML holds "₱5,999 / US$149"
+  // as the no-JavaScript fallback. The switch (#curSwitch) starts hidden and appears here.
+  {
+    const wp = data.websitePrices || {};
+    const fmt = {
+      PHP: n => '₱' + Math.round(n).toLocaleString('en-US'),
+      USD: n => 'US$' + Math.round(n).toLocaleString('en-US')
+    };
+    const detect = () => {
+      let tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
+      return tz === 'Asia/Manila' ? 'PHP' : 'USD';
+    };
+    let current = '';
+    const setCurrency = (cur, announce) => {
+      if (!fmt[cur] || !wp[cur]) return current;
+      current = cur;
+      document.querySelectorAll('[data-wp]').forEach(el => {
+        const n = +wp[cur][el.dataset.wp];
+        if (n > 0) el.textContent = fmt[cur](n);
+      });
+      document.querySelectorAll('input[name="currency"]').forEach(r => { r.checked = r.value === cur; });
+      const live = document.getElementById('curLive');
+      if (live && announce) live.textContent = cur === 'PHP' ? 'Prices now shown in Philippine pesos.' : 'Prices now shown in US dollars.';
+      document.dispatchEvent(new CustomEvent('vibe:currency', {detail: cur}));
+      return cur;
+    };
+    window.vibeDetectCurrency = detect;
+    window.vibeCurrency = () => current;
+    if (wp.PHP && wp.USD && document.querySelector('[data-wp]')) {
+      setCurrency(detect(), false);
+      const sw = document.getElementById('curSwitch');
+      if (sw) {
+        sw.hidden = false;
+        sw.addEventListener('change', e => { if (e.target.name === 'currency') setCurrency(e.target.value, true); });
+      }
+    }
+  }
+
+  // Pilot Ad price, video add-on, ₱ only (content.js → pilot). One fixed end time for every visitor:
+  // nothing is stored per visitor. Before endsAt: [data-pilot-price] shows price and the deadline
+  // lines [data-pilot-before] show. From endsAt: nextPrice everywhere, [data-pilot-before] hides,
   // [data-pilot-after] shows. The HTML holds the current price as a no-JavaScript fallback.
+  // No countdown is shown on the site (founder decision 2026-12-18); an open page still switches
+  // to nextPrice at endsAt.
   {
     const p = data.pilot || {};
     const peso = n => '₱' + Math.round(n).toLocaleString('en-US');
@@ -52,7 +85,7 @@
       if (nextDay) set('[data-pilot-nextday]', nextDay);
       set('[data-pilot-next]', peso(p.nextPrice));
     }
-    // Current Pilot price for other scripts (the quote builder on the home page reads it).
+    // Current Pilot price for other scripts (the video add-on button on the home page reads it).
     window.vibePilotPrice = () => (hasNext && Date.now() >= end ? +p.nextPrice : +p.price) || 0;
     const apply = () => {
       const after = hasNext && Date.now() >= end;
@@ -63,75 +96,13 @@
       return after || !hasNext;
     };
     if (!apply()) {
-      const clocks = document.querySelectorAll('[data-pilot-countdown]');
-      const pad = n => String(n).padStart(2, '0');
-      const tick = () => {
-        const left = end - Date.now();
-        if (left <= 0) { clearInterval(timer); apply(); document.dispatchEvent(new Event('vibe:pilotprice')); return; }
-        const s = Math.floor(left / 1000);
-        const dd = pad(Math.floor(s / 86400)), hh = pad(Math.floor(s / 3600) % 24), mm = pad(Math.floor(s / 60) % 60), ss = pad(s % 60);
-        // d/h/m/s: compact chips ("45d 08h"); dd/hh/mm/ss: bare two-digit tiles (bottom card on the home page)
-        const parts = {d: Math.floor(s / 86400) + 'd', h: hh + 'h', m: mm + 'm', s: ss + 's', dd, hh, mm, ss};
-        clocks.forEach(c => c.querySelectorAll('[data-u]').forEach(u => { u.textContent = parts[u.dataset.u]; }));
-      };
-      const timer = setInterval(tick, 1000);
-      tick();
-      clocks.forEach(c => { c.hidden = false; });
+      const timer = setInterval(() => {
+        if (Date.now() < end) return;
+        clearInterval(timer);
+        apply();
+        document.dispatchEvent(new Event('vibe:pilotprice'));
+      }, 1000);
     }
-  }
-
-  // Sample videos
-  const sBox = document.getElementById('samples');
-  if (sBox) {
-    const sec = sBox.closest('[data-hide-empty]');
-    if (sec) sec.hidden = false;
-    {
-      sBox.innerHTML = samples.map(reel).join('');
-      const cats = [...new Set(samples.map(s => s.category).filter(Boolean))];
-      const bar = document.getElementById('filters');
-      if (bar && cats.length > 1) {
-        bar.innerHTML = ['All', ...cats].map((c, i) => `<button type="button" class="pill${i ? '' : ' on'}" data-f="${esc(c)}">${esc(c)}</button>`).join('');
-        bar.addEventListener('click', e => {
-          const b = e.target.closest('button');
-          if (!b) return;
-          bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-          sBox.querySelectorAll('.reel').forEach(r => { r.hidden = b.dataset.f !== 'All' && r.dataset.cat !== b.dataset.f; });
-        });
-      }
-    }
-  }
-
-  const types = document.getElementById('portfolioTypes');
-  if (types) {
-    const categories = [['Food & beverage','Product close-ups and menu promotions'],['Beauty & skincare','Product benefits and lifestyle visuals'],['Fashion','Collection launches and outfit promos'],['Automotive','Product features and cinematic motion'],['UGC-style','Social-first hooks and demonstrations'],['CGI concepts','Creative product reveals and visual effects']];
-    types.innerHTML = categories.filter(([name]) => !samples.some(s => s.category === name)).map(([name,detail]) => '<article class="card concept"><h3>'+esc(name)+'</h3><p>'+esc(detail)+'</p><a href="#quote" data-quote="regular">Request a quote</a></article>').join('');
-    types.hidden = !types.children.length;
-    if (samples.length) {
-      const heading=document.querySelector('#work h2');
-      if (heading) heading.textContent='Sample ads and video styles';
-      const lead=document.querySelector('#work .lead');
-      if (lead) lead.textContent='Watch our available samples or explore more video styles below.';
-    }
-  }
-  document.querySelectorAll('.mobile-nav a').forEach(a => a.addEventListener('click',()=>a.closest('details').open=false));
-  // Before / With Creative Vibe. The section starts hidden in the HTML and only appears
-  // when both beforeAfter.before (photo) and beforeAfter.after (MP4) are filled in.
-  const ba = data.beforeAfter || {};
-  const baSec = document.getElementById('before-after');
-  const baBefore = String(ba.before || '').trim(), baAfter = String(ba.after || '').trim();
-  if (baSec && baBefore && baAfter) {
-    const img = document.getElementById('baBefore');
-    img.src = baBefore;
-    img.alt = String(ba.beforeAlt || '').trim() || 'The original phone photo of the product, before editing';
-    const vid = document.getElementById('baAfter');
-    const poster = String(ba.poster || '').trim();
-    if (poster) vid.poster = poster; else vid.preload = 'metadata';
-    vid.src = baAfter;
-    vid.setAttribute('aria-label', 'The finished video ad made from the photo');
-    const cap = String(ba.caption || '').trim() || 'DEMO: our own product. AI-assisted video.';
-    document.getElementById('baCap').textContent = cap;
-    baSec.hidden = false;
-    document.querySelectorAll('[data-ba]').forEach(el => { el.hidden = false; });
   }
 
   // Only one video plays at a time
@@ -191,24 +162,6 @@
       }
       document.getElementById('payName').textContent = pay.accountName ? 'Account name: ' + pay.accountName : 'Creative Vibe';
       document.getElementById('payVia').textContent = pay.via || '';
-      if (pay.receiptForm && /^[A-Za-z0-9]+$/.test(pay.receiptForm)) {
-        const id = pay.receiptForm;
-        document.getElementById('receipt').hidden = false;
-        document.getElementById('receiptLink').href = 'https://tally.so/r/' + id;
-        const f = document.createElement('iframe');
-        f.title = 'Upload your payment receipt';
-        f.loading = 'lazy';
-        f.width = '100%';
-        f.height = '900';
-        f.style.border = '0';
-        f.dataset.tallySrc = 'https://tally.so/embed/' + id + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
-        document.getElementById('receiptBox').appendChild(f);
-        const load = () => (typeof Tally !== 'undefined') ? Tally.loadEmbeds() : document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(e => { e.src = e.dataset.tallySrc; });
-        const s = document.createElement('script');
-        s.src = 'https://tally.so/widgets/embed.js';
-        s.onload = load; s.onerror = load;
-        document.body.appendChild(s);
-      }
       const note = document.getElementById('payNote');
       note.textContent = pay.note || '';
       note.hidden = !pay.note;
