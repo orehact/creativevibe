@@ -79,7 +79,7 @@ window.VIBE_CONTENT = {
     // preview requests and payment receipts, e.g. "https://creativevibe-portal.<name>.workers.dev".
     // No slash at the end. Leave "" until it is set up: the forms then show our email and phone
     // and a "Copy my details" button instead of sending.
-    base: ""
+    base: "https://creativevibe-portal.leckykarl.workers.dev"
   },
 
   messenger: {
