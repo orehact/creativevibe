@@ -194,9 +194,8 @@ footer a:hover{color:var(--ink)}
 .bkinfo p{margin:0 0 8px}
 .bkalt a,.bkcal a:not(.btn){color:var(--blue);font-weight:600}
 .bkcal{padding:10px;overflow:hidden}
-.bkcal iframe{position:relative;display:block;width:100%;height:700px;border:0;border-radius:12px;background:transparent}
+.bkcal iframe{position:relative;display:block;width:100%;height:700px;border:0;border-radius:12px;background:#fff}
 #bookBox{position:relative}
-#bookBox:has(iframe)::before{content:"Loading calendar...";position:absolute;top:120px;left:0;right:0;text-align:center;color:var(--soft);font-size:15px}
 .bkcal > p{margin:10px 8px 4px;text-align:center}
 .bkbtn{display:grid;justify-items:center;text-align:center;gap:6px;padding:clamp(28px,5vw,56px) 16px}
 .bkbtn h3{margin:0}

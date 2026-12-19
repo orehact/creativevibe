@@ -98,7 +98,7 @@ window.VIBE_CONTENT = {
     //                     (short https://calendar.app.google/... links also work,
     //                      but show as a button instead of a calendar on the page)
     //   TidyCal ......... https://tidycal.com/your-name/15-minute-call
-    url: "",
+    url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0But9cUwWSwub6oagAO1sHppFWhSV15MTsmgKjiZF3wlwvuxNeX5E0jvRLkHp0-P1GOik2RMvL",
     title: "Book a free 15-minute call",
     note: "Free, no obligation. Pick a time that suits you and we'll call or video-chat with you then."
   },
