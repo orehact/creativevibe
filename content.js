@@ -66,11 +66,12 @@ window.VIBE_CONTENT = {
   },
 
   payment: {
-    qr: "videos/payment-qr.png",  // your QR Ph / InstaPay code
-    accountName: "LECKY KARL ELLARINA", // name customers see when they scan
+    qr: "videos/payment-qr.png",              // your QR Ph / InstaPay code (full image, kept as the original)
+    qrWeb: "videos/payment-qr-web.png",       // the same QR cropped so no name or account digits show: this one is on the site
+    accountName: "",              // NOT shown on the site (kept private; it goes on the invoice)
     via: "GoTyme Bank · InstaPay QR · scan with GCash, Maya or any bank app",
     bank: "BPI",                  // bank for direct transfers
-    accountNumber: "",            // type your account number between the quotes
+    accountNumber: "8999092609",            // type your account number between the quotes
     note: ""                      // optional extra line
   },
 

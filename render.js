@@ -130,41 +130,162 @@
     }
   }
 
-  // Payment QR
+  // Checkout: pick a package, see the exact amount, then pay by QR or BPI transfer
+  // straight to our own account. No third-party checkout. The account holder's name
+  // is never shown on the page (it goes in the client's invoice).
   const pay = data.payment || {};
-  const qr = document.getElementById('payQr');
-  if (qr) {
-    const sec = qr.closest('[data-hide-empty]');
-    if (!pay.qr && !pay.accountNumber) {
-      if (sec) sec.hidden = true;
+  const paySec = document.getElementById('pay');
+  const co = document.getElementById('checkout');
+  if (paySec && co) {
+    const hasQr = !!pay.qr;
+    const hasBank = !!String(pay.accountNumber || '').trim();
+    if (!hasQr && !hasBank) {
+      paySec.hidden = true;
       // Links inside sentences become plain text; stand-alone links are hidden
       document.querySelectorAll('a[href="#pay"]').forEach(a => { if (a.closest('details')) a.replaceWith(document.createTextNode(a.textContent)); else a.hidden = true; });
     } else {
-      if (pay.qr) {
-        qr.src = pay.qr;
-        qr.alt = 'InstaPay QR code for paying ' + (pay.accountName || 'Creative Vibe');
-        document.getElementById('payActs').hidden = false;
-        document.getElementById('paySave').href = pay.qr;
-        document.getElementById('payOpen').href = pay.qr;
-      } else {
-        qr.hidden = true;
-        document.querySelector('.paycheck').hidden = true;
+      const php = ((data.websitePrices || {}).PHP) || {};
+      const usd = ((data.websitePrices || {}).USD) || {};
+      const pilot = data.pilot || {};
+      const pilotNow = pilot.endsAt && Date.now() >= Date.parse(pilot.endsAt) ? pilot.nextPrice : pilot.price;
+      // key, label, PH price, abroad price, can split 50/50 in PH, must split abroad
+      const pkgs = [
+        ['starter', 'Starter Page', php.starter, usd.starter, false, false],
+        ['business', 'Business Site', php.business, usd.business, true, false],
+        ['orders', 'Site + Orders/Bookings', php.orders, usd.orders, true, true],
+        ['maps', 'Google Maps Setup', php.maps, usd.maps, false, false],
+        ['pilot', 'Pilot video ad', pilotNow, null, false, false],
+        ['other', 'Other confirmed amount', null, null, false, false]
+      ].filter(p => p[0] === 'other' || p[2] || p[3]);
+      const receiptPkg = { starter: 'Starter Page', business: 'Business Site', orders: 'Site + Orders/Bookings', maps: 'Google Maps Setup', update: 'Website update or care plan', care: 'Website update or care plan', pilot: 'Video ad', other: 'Other' };
+      const fmt = (n, cur) => (cur === 'USD' ? 'US$' : '₱') + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+      const $ = id => document.getElementById(id);
+      const st = { pkg: 'starter', split: 'first', from: 'PH', method: hasQr ? 'qr' : 'bank' };
+
+      // payment reference, e.g. CV-7KQ4M (no look-alike letters)
+      const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      const rnd = new Uint8Array(5); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(rnd) : rnd.forEach((_, i) => rnd[i] = Math.random() * 256);
+      const ref = 'CV-' + [...rnd].map(x => abc[x % abc.length]).join('');
+      $('coRef').textContent = ref;
+
+      const radio = (box, name, items, current, onPick) => {
+        box.textContent = '';
+        items.forEach(([val, title, sub]) => {
+          const id = 'co-' + name + '-' + val;
+          const lab = document.createElement('label');
+          lab.className = 'coopt';
+          lab.htmlFor = id;
+          const inp = document.createElement('input');
+          inp.type = 'radio'; inp.name = 'co-' + name; inp.id = id; inp.value = val; inp.checked = val === current;
+          inp.addEventListener('change', () => { onPick(val); update(); });
+          const t = document.createElement('span'); t.className = 'cot'; t.textContent = title;
+          lab.append(inp, t);
+          if (sub) { const s = document.createElement('span'); s.className = 'cos'; s.textContent = sub; lab.append(s); }
+          box.append(lab);
+        });
+      };
+
+      const current = () => pkgs.find(p => p[0] === st.pkg) || pkgs[0];
+      const cur = () => (st.from === 'PH' ? 'PHP' : 'USD');
+      const otherVal = () => { const v = String($('coOther').value).replace(/[₱$,\s]|PHP|USD|US/gi, ''); return /^\d{1,7}(\.\d{1,2})?$/.test(v) ? Number(v) : 0; };
+      const splitAllowed = p => (st.from === 'PH' ? p[4] : p[5]);
+      const amount = () => {
+        const p = current();
+        if (p[0] === 'other') return otherVal();
+        const base = st.from === 'PH' ? p[2] : p[3];
+        if (!base) return 0;
+        if (splitAllowed(p) && st.split === "first") return Math.ceil(base / 2);
+        if (splitAllowed(p) && st.split === "second") return base - Math.ceil(base / 2);
+        return base;
+      };
+
+      const drawPkgs = () => radio($('coPkgs'), 'pkg', pkgs.filter(p => p[0] === 'other' || (st.from === 'PH' ? p[2] : p[3]))
+        .map(p => [p[0], p[1], p[0] === 'other' ? 'Updates, care plan, video ads or any price we confirmed' : fmt(st.from === 'PH' ? p[2] : p[3], cur())]), st.pkg, v => { st.pkg = v; });
+      const drawMethods = () => radio($('coMethods'), 'method', [
+        hasQr && ['qr', 'Scan QR', 'GCash, Maya or any bank app (InstaPay)'],
+        hasBank && ['bank', 'BPI bank transfer', 'Online banking or InstaPay']
+      ].filter(Boolean), st.method, v => { st.method = v; });
+
+      function update() {
+        const p = current();
+        if (!pkgs.some(x => x[0] === st.pkg && (x[0] === 'other' || (st.from === 'PH' ? x[2] : x[3])))) { st.pkg = 'starter'; drawPkgs(); }
+        $('coOtherBox').hidden = st.pkg !== 'other';
+        $('coOtherCur').textContent = st.from === 'PH' ? '₱' : 'US$';
+        const canSplit = splitAllowed(current());
+        $('coSplitBox').hidden = !canSplit;
+        if (canSplit) {
+          const base = st.from === 'PH' ? current()[2] : current()[3];
+          const opts = [['first', 'First 50%', 'To start'], ['second', 'Second 50%', 'Before launch']];
+          if (st.from === 'PH') opts.push(['full', 'Full payment', fmt(base, cur())]);
+          if (!opts.some(o => o[0] === st.split)) st.split = 'first';
+          radio($('coSplit'), 'split', opts, st.split, v => { st.split = v; });
+        }
+        const abroad = st.from !== 'PH';
+        $('coMethodBox').hidden = abroad;
+        $('coAbroad').hidden = !abroad;
+        const amt = amount();
+        const txt = amt ? fmt(amt, cur()) : (st.from === 'PH' ? '₱0' : 'US$0');
+        $('coTotal').textContent = txt;
+        const terms = current()[0] === 'other' ? 'The amount we confirmed with you'
+          : canSplit ? (st.split === 'full' ? 'Full payment, one time' : st.split === 'first' ? '50% now, 50% before your site goes live' : 'Final 50%, before your site goes live')
+          : st.pkg === 'care' ? 'One month, no auto-renewal' : 'One-time payment';
+        $('coTerms').textContent = terms;
+        $('coPay').textContent = abroad ? 'Request payment for ' + txt : 'Pay ' + txt;
+        $('coPay').disabled = !amt;
+        co.querySelectorAll('[data-amt]').forEach(e => e.textContent = txt);
+        if (!$('coDetail').hidden) showDetail(false);
       }
-      if (pay.accountNumber) {
-        document.getElementById('payBank').hidden = false;
-        document.getElementById('payBankName').textContent = (pay.bank || 'Bank') + (pay.accountName ? ' · ' + pay.accountName : '');
-        document.getElementById('payAcct').textContent = pay.accountNumber;
-        const b = document.getElementById('payCopy');
-        const msg = document.getElementById('payCopied');
+
+      function showDetail(focus) {
+        const abroad = st.from !== 'PH';
+        $('coQrPay').hidden = abroad || st.method !== 'qr';
+        $('coBankPay').hidden = abroad || st.method !== 'bank';
+        $('coAbroadPay').hidden = !abroad;
+        $('coDetail').hidden = false;
+        if (focus) { $('coDetail').focus({ preventScroll: true }); $('coDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      }
+
+      if (hasQr) {
+        const src = pay.qrWeb || pay.qr;
+        $('payQr').src = src;
+        $('paySave').href = src;
+        $('payOpen').href = src;
+      }
+      if (hasBank) {
+        $('payBankName').textContent = pay.bank || 'BPI';
+        $('payAcct').textContent = pay.accountNumber;
+        const b = $('payCopy'), msg = $('payCopied');
         b.onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(String(pay.accountNumber).replace(/\s+/g, '')) : Promise.reject())
-          .then(() => { b.textContent = 'Copied'; msg.textContent = ''; setTimeout(() => b.textContent = 'Copy account number', 2000); },
+          .then(() => { b.textContent = 'Copied'; msg.textContent = ''; setTimeout(() => b.textContent = 'Copy', 2000); },
                 () => { msg.textContent = 'Copy was blocked. Press and hold the number to copy it.'; });
       }
-      document.getElementById('payName').textContent = pay.accountName ? 'Account name: ' + pay.accountName : 'Creative Vibe';
-      document.getElementById('payVia').textContent = pay.via || '';
-      const note = document.getElementById('payNote');
-      note.textContent = pay.note || '';
-      note.hidden = !pay.note;
+      $('coRefCopy').onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(ref) : Promise.reject())
+        .then(() => { $('coRefCopy').textContent = 'Copied'; setTimeout(() => $('coRefCopy').textContent = 'Copy', 2000); }, () => {});
+      $('coFrom').addEventListener('change', e => { st.from = e.target.value; drawPkgs(); update(); });
+      $('coOther').addEventListener('input', update);
+      $('coPay').addEventListener('click', () => showDetail(true));
+
+      // "I've paid": fill in the receipt form and take the visitor there
+      $('coPaid').addEventListener('click', () => {
+        const set = (id, v) => { const el = $(id); if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+        const p = current();
+        set('rPkg', receiptPkg[p[0]] || 'Other');
+        set('rMethod', st.from !== 'PH' ? '' : st.method === 'qr' ? 'GoTyme' : 'BPI');
+        set('rCur', cur());
+        const amt = amount(); if (amt) set('rAmount', String(amt));
+        const part = $('coSplitBox').hidden ? '' : st.split === 'first' ? ', first 50%' : st.split === 'second' ? ', second 50%' : ', full payment';
+        const notes = $('rNotes');
+        if (notes && !notes.value.includes(ref)) set('rNotes', ('Payment reference ' + ref + ' · ' + p[1] + part + (notes.value ? '\n' + notes.value : '')).slice(0, 1000));
+        const box = $('receipt');
+        if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => { const n = $('rName'); if (n) n.focus({ preventScroll: true }); }, 450); }
+      });
+
+      // Visitors outside the Philippines' time zone start on "Outside the Philippines"
+      try { if (Intl.DateTimeFormat().resolvedOptions().timeZone !== 'Asia/Manila') { st.from = 'X'; $('coFrom').value = 'X'; } } catch (e) {}
+      drawPkgs(); drawMethods(); update();
+
+      const note = $('payNote');
+      if (note) { note.textContent = pay.note || ''; note.hidden = !pay.note; }
     }
   }
 
