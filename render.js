@@ -22,7 +22,7 @@
   // ₱ for visitors whose browser time zone is Asia/Manila, US$ for everyone else.
   // No cookies, no storage, no IP lookup, no location prompt: the choice lasts for this page view.
   // Every [data-wp="key"] gets websitePrices[currency][key]. The HTML holds "₱5,999 / US$149"
-  // as the no-JavaScript fallback. The switch (#curSwitch) starts hidden and appears here.
+  // as the no-JavaScript fallback. No switch: the currency is set only by the time zone (founder decision 2026-12-20).
   {
     const wp = data.websitePrices || {};
     const fmt = {
@@ -35,28 +35,20 @@
       return tz === 'Asia/Manila' ? 'PHP' : 'USD';
     };
     let current = '';
-    const setCurrency = (cur, announce) => {
+    const setCurrency = cur => {
       if (!fmt[cur] || !wp[cur]) return current;
       current = cur;
       document.querySelectorAll('[data-wp]').forEach(el => {
         const n = +wp[cur][el.dataset.wp];
         if (n > 0) el.textContent = fmt[cur](n);
       });
-      document.querySelectorAll('input[name="currency"]').forEach(r => { r.checked = r.value === cur; });
-      const live = document.getElementById('curLive');
-      if (live && announce) live.textContent = cur === 'PHP' ? 'Prices now shown in Philippine pesos.' : 'Prices now shown in US dollars.';
       document.dispatchEvent(new CustomEvent('vibe:currency', {detail: cur}));
       return cur;
     };
     window.vibeDetectCurrency = detect;
     window.vibeCurrency = () => current;
     if (wp.PHP && wp.USD && document.querySelector('[data-wp]')) {
-      setCurrency(detect(), false);
-      const sw = document.getElementById('curSwitch');
-      if (sw) {
-        sw.hidden = false;
-        sw.addEventListener('change', e => { if (e.target.name === 'currency') setCurrency(e.target.value, true); });
-      }
+      setCurrency(detect());
     }
   }
 

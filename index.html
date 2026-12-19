@@ -15,7 +15,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261220c">
+<link rel="stylesheet" href="styles.css?v=20261220d">
 </head>
 <body>
 
@@ -160,17 +160,6 @@
     <h2>Simple prices. Pay once for the build.</h2>
     <p class="lead">One payment. Your own website, in your name. No monthly fee required.</p>
 
-    <!-- Currency switch: shown by render.js. Without JavaScript every website price shows "₱ / US$". -->
-    <fieldset class="curset" id="curSwitch" hidden>
-      <legend>Prices in:</legend>
-      <div class="seg cur">
-        <input type="radio" name="currency" id="curPHP" value="PHP">
-        <label for="curPHP"><b>₱ PHP</b></label>
-        <input type="radio" name="currency" id="curUSD" value="USD">
-        <label for="curUSD"><b>US$ USD</b></label>
-      </div>
-    </fieldset>
-    <p class="vh" id="curLive" aria-live="polite"></p>
 
     <div class="plans">
       <div class="card plan">
@@ -246,7 +235,7 @@
         <li>Delivery days start once payment and your photos and details are in.</li>
       </ul>
     </div>
-    <p class="small curnote">Prices shown in ₱ for the Philippines and US$ elsewhere. Switch currency anytime.</p>
+    <p class="small curnote">Prices are shown in ₱ in the Philippines and in US$ everywhere else, automatically.</p>
     <p class="small fine">"Your site, in your name" means your domain, hosting account and site files are registered to you and keep working even if you stop working with us. Hosting is provided by Cloudflare under its own free plan and terms, which may change. We don't guarantee search rankings, traffic or sales.</p>
   </div>
 </section>
@@ -500,9 +489,9 @@
   </div>
 </footer>
 
-<script src="content.js?v=20261220c"></script>
-<script src="render.js?v=20261220c"></script>
-<script src="forms.js?v=20261220c"></script>
+<script src="content.js?v=20261220d"></script>
+<script src="render.js?v=20261220d"></script>
+<script src="forms.js?v=20261220d"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
