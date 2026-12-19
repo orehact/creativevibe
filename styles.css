@@ -347,66 +347,70 @@ input[type="file"]{padding:9px 10px}
 .logo .logoimg{height:40px;width:auto;display:block}
 footer .logo .logoimg{height:36px}
 @media(max-width:400px){.logo .logoimg{height:32px}}
-/* checkout panel: pay straight to our bank, no third party (2026-12-19) */
-.pay{grid-template-columns:minmax(0,1fr) minmax(0,460px)}
-.pay>.receipt{grid-column:1/-1}
+/* checkout panel: pay straight to our bank, no third party (2026-12-19; tidied 2026-12-19 QA) */
+/* pay.html: steps card left, checkout right; receipt card sits below the grid, full width */
+.paypage .pay{grid-template-columns:minmax(0,1fr) minmax(0,460px);margin-top:0}
+.paypage .receipt{margin-top:28px}
 .coinfo h3,.checkout h3{margin:0 0 14px;font-size:20px}
 .coinfo #payNote{margin:14px 0 0}
-.checkout{padding:0;overflow:hidden;position:sticky;top:84px}
-.checkout>h3{margin:0;padding:22px 24px 2px}
-.checkout .cosub{margin:0;padding:0 24px 18px;border-bottom:1px solid var(--line)}
-.checkout>:not(h3):not(.cosub):not(.codetail){margin-inline:24px}
+@media(min-width:821px) and (min-height:700px){.coinfo{position:sticky;top:84px}}
+/* the checkout card uses one side padding (--cop) for every row, so all edges line up */
+.checkout{--cop:24px;padding:0 0 4px;overflow:hidden}
+.checkout>*{margin-inline:var(--cop)}
+.checkout>h3,.checkout>.cosub,.checkout>.codetail{margin-inline:0;padding-inline:var(--cop)}
+.checkout>h3{margin:0;padding-top:22px;padding-bottom:2px}
+.checkout>.cosub{margin:0;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .cof{border:0;padding:0;margin-top:20px;margin-bottom:0;min-width:0}
 .cof legend,.checkout .leg{display:block;padding:0;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .coopts{display:grid;gap:8px}
 .cosplit{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
-.coopt{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.coopt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;min-height:48px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
 .coopt:hover{border-color:#c9c9d6}
 .coopt input{position:absolute;opacity:0;pointer-events:none}
 .coopt .cot{font-weight:600;color:var(--ink);font-size:15px}
-.coopt .cos{font-size:14px;color:var(--soft);font-weight:600}
-.cosplit .coopt{grid-template-columns:1fr}
-.cosplit .cos{font-weight:500;font-size:13px}
-#coMethods .coopt{grid-template-columns:1fr}
-#coMethods .cos{font-weight:500;font-size:13.5px}
+.coopt .cos{font-size:14px;color:var(--soft);font-weight:600;white-space:nowrap}
+/* one-column options (split, methods, "Other confirmed amount"): sub-line wraps under the title */
+.cosplit .coopt,#coMethods .coopt,#coPkgs .coopt:last-child{grid-template-columns:minmax(0,1fr)}
+.cosplit .cos,#coMethods .cos,#coPkgs .coopt:last-child .cos{font-weight:500;font-size:13.5px;white-space:normal}
 .coopt:has(input:checked){border-color:var(--blue);background:#f4f7ff;box-shadow:0 0 0 1px var(--blue) inset}
 .coopt:has(input:focus-visible){outline:3px solid rgba(31,92,255,.35);outline-offset:2px}
 .coother{margin-top:10px;display:grid;gap:6px}
-.coother label{font-size:14px;font-weight:600}
+.coother label{display:block;font-size:14px;font-weight:600}
 .coother input,#coFrom{width:100%;min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:500 15.5px Inter,sans-serif;color:var(--ink);background:#fff}
-#coFrom{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355555f' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
-.coabroad{margin-top:14px;background:var(--tint);border-radius:12px;padding:12px 14px}
+#coFrom{appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355555f' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.checkout>.coabroad{margin:14px var(--cop) 0;background:var(--tint);border-radius:12px;padding:12px 14px}
 .cototal{display:grid;gap:2px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .cototal b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
 .coref{display:grid;gap:4px;margin-top:16px;padding:12px 14px;background:#fff7f3;border-radius:12px}
 .coref .leg{margin:0}
 .corefrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.corefrow b{font-size:18px;letter-spacing:.06em}
-.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
-.cobtn{width:100%;margin-top:16px}
+.corefrow b{font-size:18px;letter-spacing:.06em;min-width:0;overflow-wrap:anywhere}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.cobtn{display:flex;width:100%;margin-top:16px}
+.checkout>.cobtn{width:calc(100% - 2*var(--cop))}
 .cobtn:disabled{opacity:.45;cursor:not-allowed}
-.codetail{margin-top:18px;padding:20px 24px 4px;border-top:1px solid var(--line);background:#fafafc;outline:none}
+.codetail{margin-top:18px;padding-top:20px;padding-bottom:4px;border-top:1px solid var(--line);background:#fafafc;outline:none}
+.codetail>.cobtn{margin-bottom:16px}
 .codh{display:grid;gap:4px;margin:0 0 14px}
 .codh b{font-size:17px}
 .coqr{display:block;width:100%;max-width:240px;height:auto;margin:0 auto 12px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:8px}
 .coacts{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
-.coacts a:not(.btn){color:var(--blue);font-weight:600}
+.coacts a:not(.btn){color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#coQrPay>.small{margin:0;text-align:center}
 .cobank{display:grid;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .cobank .leg{margin:8px 0 0}
 .cobank .leg:first-child{margin-top:0}
-.cobank .acct{font-size:20px;letter-spacing:.04em;overflow-wrap:anywhere}
-.cosecure{display:flex;align-items:flex-start;gap:8px;margin:18px 24px 22px;color:var(--soft)}
+.cobank .acct{font-size:20px;letter-spacing:.04em}
+#payCopied:not(:empty){display:block;margin-top:8px}
+.checkout>.cosecure{display:flex;align-items:flex-start;gap:8px;margin:18px var(--cop);color:var(--soft)}
 .cosecure svg{flex:none;margin-top:2px;color:#1a9e5a}
-@media(max-width:820px){.checkout{position:static}}
+@media(max-width:820px){.paypage .pay{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){
-  .checkout>h3{padding:18px 18px 2px}
-  .checkout .cosub{padding:0 18px 16px}
-  .checkout>:not(h3):not(.cosub):not(.codetail){margin-inline:18px}
-  .codetail{padding:18px 18px 4px}
-  .cosecure{margin:16px 18px 18px}
+  .checkout{--cop:18px}
+  .checkout>h3{padding-top:18px}
+  .checkout>.cosub{padding-bottom:16px}
   .cototal b{font-size:30px}
+  .cosplit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cosplit .coopt:nth-child(odd):last-child{grid-column:1/-1}
+  .paypage .receipt{margin-top:20px}
 }
-@media(max-width:820px){.pay{grid-template-columns:minmax(0,1fr)}.checkout{position:static}}
-#coPkgs .coopt:last-child{grid-template-columns:1fr}#coPkgs .coopt:last-child .cos{font-weight:500;font-size:13.5px}
-.checkout>.cobtn{display:flex;width:auto}
-.checkout>.cobtn{width:calc(100% - 48px)}@media(max-width:520px){.checkout>.cobtn{width:calc(100% - 36px)}}

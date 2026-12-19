@@ -15,7 +15,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261219c">
+<link rel="stylesheet" href="styles.css?v=20261219d">
 </head>
 <body>
 
@@ -28,6 +28,7 @@
       <a href="#why">Why us</a>
       <a href="#faq">FAQ</a>
       <a href="testimonials.html">Reviews</a>
+      <a href="pay.html">Pay</a>
     </div>
     <a class="btn blue" href="#preview">Free preview</a>
   </div>
@@ -313,6 +314,21 @@
   </div>
 </section>
 
+<section class="band center tinted" id="reviews-home">
+  <div class="wrap">
+    <div class="eyebrow">Client reviews</div>
+    <h2>What our clients say</h2>
+    <p class="lead" id="reviewCount"></p>
+    <div class="revs" id="reviews" data-limit="3"></div>
+    <div class="empty" id="noReviews" hidden>
+      <h3 class="h3">Our first reviews are on the way</h3>
+      <p class="small" style="font-size:16px">Our website service is new, so we don't have website reviews yet, and we won't show made-up ones. Every review here will come from a real client, shared with their permission.</p>
+      <div class="cta"><a class="btn blue" href="#preview">Get a free website preview</a><a class="btn" href="testimonials.html#share">Worked with us? Leave a review</a></div>
+    </div>
+    <div class="cta" data-if-reviews hidden style="margin-top:32px"><a class="btn" href="testimonials.html">Read all reviews</a></div>
+  </div>
+</section>
+
 <section class="band center vid" id="video">
   <div class="wrap">
     <div class="card vcard">
@@ -458,203 +474,6 @@
   </div>
 </section>
 
-<section class="band center" id="pay" data-hide-empty>
-  <div class="wrap">
-    <div class="eyebrow">How to pay</div>
-    <h2>Pay straight to our bank. No middleman.</h2>
-    <p class="lead">Pay only after you've seen your free preview and we've confirmed your package. You pay from your own bank or e-wallet app, so no one ever asks for your card or logins.</p>
-    <div class="pay">
-      <div class="card coinfo">
-        <h3>How it works</h3>
-        <ol class="paysteps">
-          <li><b>Get your confirmed price.</b> Like your <a href="#preview">free preview</a>? We confirm your package, the price and whether you pay in full or 50% to start and 50% before going live.</li>
-          <li><b>Check out.</b> Pick your package in the checkout, then pay the exact amount by QR or bank transfer from your own app.</li>
-          <li><b>Send your receipt.</b> Tap "I've paid" and the receipt form fills itself in. Just add your name and a screenshot.</li>
-          <li><b>We start building.</b> You get an invoice, and delivery days start once payment and your photos and details are in.</li>
-        </ol>
-        <p class="small" id="payNote" hidden></p>
-      </div>
-
-      <div class="card checkout" id="checkout" aria-labelledby="coTitle">
-        <h3 id="coTitle">Checkout</h3>
-        <p class="small cosub">Pick your package and how you'll pay.</p>
-
-        <fieldset class="cof">
-          <legend>Package</legend>
-          <div class="coopts" id="coPkgs"></div>
-          <div class="coother" id="coOtherBox" hidden>
-            <label for="coOther">Confirmed amount (<span id="coOtherCur">₱</span>)</label>
-            <input id="coOther" type="text" inputmode="decimal" maxlength="10" placeholder="Amount from your confirmation">
-          </div>
-        </fieldset>
-
-        <fieldset class="cof" id="coSplitBox" hidden>
-          <legend>Payment</legend>
-          <div class="coopts cosplit" id="coSplit"></div>
-        </fieldset>
-
-        <div class="cof">
-          <label class="leg" for="coFrom">Paying from</label>
-          <select id="coFrom">
-            <option value="PH">Philippines</option>
-            <option value="X">Outside the Philippines</option>
-          </select>
-        </div>
-
-        <fieldset class="cof" id="coMethodBox">
-          <legend>Payment method</legend>
-          <div class="coopts" id="coMethods"></div>
-        </fieldset>
-        <p class="coabroad small" id="coAbroad" hidden>From abroad, we send you a Wise or PayPal payment request in US$ together with your confirmation. No account to open.</p>
-
-        <div class="cototal">
-          <span class="leg">Total</span>
-          <b id="coTotal" aria-live="polite">₱0</b>
-          <span class="small" id="coTerms"></span>
-        </div>
-
-        <div class="coref" id="coRefBox">
-          <span class="leg">Your payment reference</span>
-          <div class="corefrow"><b id="coRef"></b><button class="btn sm" type="button" id="coRefCopy">Copy</button></div>
-          <span class="small">Type it in the note or message field of your transfer so we can match your payment.</span>
-        </div>
-
-        <button class="btn blue cobtn" type="button" id="coPay">Pay</button>
-
-        <div class="codetail" id="coDetail" hidden tabindex="-1">
-          <div id="coQrPay" hidden>
-            <p class="codh"><b>Scan to pay <span data-amt></span></b><span class="small">Open GCash, Maya or your bank app, choose Scan or Pay QR, and enter the exact amount.</span></p>
-            <img id="payQr" class="coqr" alt="Payment QR code for Creative Vibe (InstaPay)" width="622" height="610">
-            <div class="coacts" id="payActs">
-              <a class="btn" id="paySave" href="#" download="creative-vibe-payment-qr.png">Save QR image</a>
-              <a class="small" id="payOpen" href="#" target="_blank" rel="noopener">Open full size</a>
-            </div>
-            <p class="small">Paying on this phone? Save the QR, then in your app choose Scan QR and pick the image from your gallery.</p>
-          </div>
-          <div id="coBankPay" hidden>
-            <p class="codh"><b>Transfer <span data-amt></span> to BPI</b><span class="small">Use online banking or InstaPay from any bank or e-wallet.</span></p>
-            <div class="cobank">
-              <span class="leg">Bank</span><b id="payBankName">BPI</b>
-              <span class="leg">Account number</span>
-              <div class="corefrow"><b class="acct" id="payAcct"></b><button class="btn sm" type="button" id="payCopy">Copy</button></div>
-              <span class="leg">Account name</span><span>Shown in your invoice</span>
-            </div>
-            <span class="small" id="payCopied" role="status"></span>
-          </div>
-          <div id="coAbroadPay" hidden>
-            <p class="codh"><b>We'll send your payment request</b><span class="small">Once we've confirmed your package, we send a Wise or PayPal request for <span data-amt></span>. Pay it from your own account, then send your receipt below.</span></p>
-          </div>
-          <button class="btn blue cobtn" type="button" id="coPaid">I've paid · send my receipt</button>
-        </div>
-
-        <p class="cosecure small"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z" fill="currentColor"/></svg>Paid directly to Creative Vibe's own bank account. No third-party checkout.</p>
-      </div>
-
-        <div class="card receipt" id="receipt">
-          <span class="tag">Step 3</span>
-          <h3>Send your receipt</h3>
-          <p class="small">Takes a minute. We check it and confirm your payment by email or message.</p>
-          <form id="rForm" class="vform" novalidate autocomplete="on">
-            <p class="fsetup" data-setup hidden>Our form is being set up. Please email <a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a> or message <a href="tel:+639368404498">0936 840 4498</a> with your receipt.</p>
-            <p class="small freq full">Fields marked <span class="req" aria-hidden="true">*</span><span class="vh">with a star</span> are required.</p>
-            <div class="ff">
-              <label for="rName">Your name <span class="req" aria-hidden="true">*</span></label>
-              <input id="rName" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="rName-err" data-check data-msg="Please enter your name.">
-              <p class="err" id="rName-err" hidden></p>
-            </div>
-            <div class="ff">
-              <label for="rContact">Email or Messenger <span class="req" aria-hidden="true">*</span></label>
-              <input id="rContact" name="contact" type="text" maxlength="150" required aria-describedby="rContact-err" data-check data-msg="Please tell us how to reach you.">
-              <p class="err" id="rContact-err" hidden></p>
-            </div>
-            <div class="ff">
-              <label for="rPkg">What are you paying for? <span class="req" aria-hidden="true">*</span></label>
-              <select id="rPkg" name="package" required aria-describedby="rPkg-err" data-check data-msg="Please choose what you are paying for.">
-                <option value="">Choose one</option>
-                <option>Starter Page</option>
-                <option>Business Site</option>
-                <option>Site + Orders/Bookings</option>
-                <option>Google Maps Setup</option>
-                <option>Website update or care plan</option>
-                <option>Video ad</option>
-                <option>Other</option>
-              </select>
-              <p class="err" id="rPkg-err" hidden></p>
-            </div>
-            <div class="ff">
-              <label for="rMethod">How did you pay? <span class="req" aria-hidden="true">*</span></label>
-              <select id="rMethod" name="method" required aria-describedby="rMethod-err" data-check data-msg="Please choose how you paid.">
-                <option value="">Choose one</option>
-                <option value="GoTyme">QR Ph / GoTyme (GCash, Maya, bank app)</option>
-                <option value="BPI">BPI bank transfer</option>
-                <option value="Wise">Wise</option>
-                <option value="PayPal">PayPal</option>
-                <option value="Other">Other</option>
-              </select>
-              <p class="err" id="rMethod-err" hidden></p>
-            </div>
-            <div class="ff">
-              <label for="rAmount">Amount paid <span class="req" aria-hidden="true">*</span></label>
-              <div class="amt">
-                <select id="rCur" name="currency" aria-label="Currency">
-                  <option value="PHP">₱ PHP</option>
-                  <option value="USD">US$ USD</option>
-                </select>
-                <input id="rAmount" name="amount" type="text" inputmode="decimal" maxlength="12" placeholder="e.g. 5999" required aria-describedby="rAmount-err" data-check data-msg="Please enter the amount you paid, in numbers.">
-              </div>
-              <p class="err" id="rAmount-err" hidden></p>
-            </div>
-            <div class="ff">
-              <label for="rRef">Reference number <span class="opt">(optional)</span></label>
-              <input id="rRef" name="reference" type="text" maxlength="60" placeholder="From your receipt, if shown">
-            </div>
-            <div class="ff full">
-              <label for="rFile">Receipt screenshot or PDF <span class="req" aria-hidden="true">*</span></label>
-              <input id="rFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" required aria-describedby="rFile-hint rFile-err" data-check>
-              <p class="hint" id="rFile-hint">JPG, PNG, WebP or PDF. We shrink photos before sending; files must be under 2 MB.</p>
-              <div class="fprev" id="rPrev" hidden><img alt="Preview of the receipt you chose"><span class="pdf" aria-hidden="true">PDF</span><span class="small" id="rPrevTxt"></span></div>
-              <p class="err" id="rFile-err" hidden></p>
-            </div>
-            <div class="ff full">
-              <label for="rNotes">Notes <span class="opt">(optional)</span></label>
-              <textarea id="rNotes" name="notes" maxlength="1000" placeholder="e.g. first 50% for my Business Site"></textarea>
-            </div>
-            <div class="hp" aria-hidden="true"><label for="rCompany">Company (leave empty)</label><input id="rCompany" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-            <div class="ff full">
-              <div class="chk ctop"><input id="rOk" name="consent" type="checkbox" required aria-describedby="rOk-err" data-check data-msg="Please tick this box so we can use your details to reply."><label for="rOk">I agree that Creative Vibe uses these details only to reply to me about this request. You can ask us to delete them anytime. <span class="req" aria-hidden="true">*</span></label></div>
-              <p class="err" id="rOk-err" hidden></p>
-            </div>
-            <div class="fsend full">
-              <button class="btn blue" type="submit">Send my receipt</button>
-              <div class="fstatus" data-status role="status" aria-live="polite"></div>
-              <div class="cta factions" data-actions hidden>
-                <button class="btn" type="button" data-retry hidden>Try again</button>
-                <button class="btn" type="button" data-copy>Copy my details</button>
-              </div>
-              <label class="fcopy" data-copybox hidden>Your details (select and copy them)<textarea readonly rows="8"></textarea></label>
-            </div>
-          </form>
-          <div class="done" data-done hidden tabindex="-1">
-            <h3>We got it.</h3>
-            <p>Reference: <b data-ref></b></p>
-            <p class="small">We'll check your payment and confirm by email or message. Keep the reference in case you contact us.</p>
-            <button class="btn" type="button" data-again>Send another receipt</button>
-          </div>
-        </div>
-    </div>
-  </div>
-</section>
-
-<section class="band center tinted" id="reviews-home" data-hide-empty>
-  <div class="wrap">
-    <div class="eyebrow">Client reviews</div>
-    <h2>What our clients say</h2>
-    <p class="lead" id="reviewCount"></p>
-    <div class="revs" id="reviews" data-limit="3"></div>
-    <div class="cta" style="margin-top:32px"><a class="btn" href="testimonials.html">Read all reviews</a></div>
-  </div>
-</section>
-
 <section class="band faq" id="faq">
   <div class="wrap">
     <div class="center">
@@ -666,7 +485,7 @@
     <details><summary>What if I don't like the preview?</summary><p>Just tell us, or don't reply. You pay nothing, and we delete the preview and your details after 14 days.</p></details>
     <details><summary>What happens if Creative Vibe closes?</summary><p>Your site keeps running. It lives in your own accounts, not ours, so it doesn't depend on us. Any web person can update it later.</p></details>
     <details><summary>Can you guarantee more customers or #1 on Google?</summary><p>No. Nobody can honestly promise that. A website makes your business easier to find and easier to contact. How many customers you get depends on your product, your prices and how you promote it.</p></details>
-    <details><summary>How do I pay from outside the Philippines?</summary><p>By Wise bank transfer or PayPal, in US$. In the Philippines: GCash, Maya or bank transfer (QR Ph). You get an invoice for every order. See <a href="#pay">How to pay</a>.</p></details>
+    <details><summary>How do I pay from outside the Philippines?</summary><p>By Wise bank transfer or PayPal, in US$. In the Philippines: GCash, Maya or bank transfer (QR Ph). You get an invoice for every order. See <a href="pay.html">How to pay</a>.</p></details>
     <details><summary>Which languages can my website be in?</summary><p>English by default. We can also write your site in Taglish or Bisaya, or in two languages on one site, if that suits your customers.</p></details>
     <details><summary>How long does it take?</summary><p>Starter Page 3 business days, Business Site 5, Site + Orders/Bookings 7. The clock starts once we have your payment and your photos and details.</p></details>
     <details><summary>What do I need to send?</summary><p>Your photos, logo (if you have one), prices or menu, hours, address and contact details. For launch, an email for your accounts and a way to pay for your domain. We'll walk you through it.</p></details>
@@ -694,16 +513,16 @@
         <p class="small">Websites for small businesses, worldwide.</p>
       </div>
       <div><h2>Services</h2><a href="#pricing">Starter Page</a><a href="#pricing">Business Site</a><a href="#pricing">Site + Orders/Bookings</a><a href="#pricing">Google Maps Setup</a><a href="#video">Video ads</a></div>
-      <div><h2>Company</h2><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="testimonials.html">Client reviews</a><a href="#faq">FAQ</a><a href="#book" data-book hidden>Book a call</a><a href="#pay">How to pay</a></div>
+      <div><h2>Company</h2><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="testimonials.html">Client reviews</a><a href="#faq">FAQ</a><a href="#book" data-book hidden>Book a call</a><a href="pay.html">How to pay</a></div>
       <div><h2>Contact</h2><a href="mailto:royal1litre@gmail.com">royal1litre@gmail.com</a><a href="tel:+639368404498">0936 840 4498</a></div>
     </div>
     <p class="small legal">We don't promise search rankings, traffic or sales. Previews are samples, not live websites, and are deleted after 14 days. Reviews are shown only with each client's permission. © 2026 Creative Vibe.</p>
   </div>
 </footer>
 
-<script src="content.js?v=20261219c"></script>
-<script src="render.js?v=20261219c"></script>
-<script src="forms.js?v=20261219c"></script>
+<script src="content.js?v=20261219d"></script>
+<script src="render.js?v=20261219d"></script>
+<script src="forms.js?v=20261219d"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

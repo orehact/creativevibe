@@ -121,6 +121,7 @@
       if (empty) empty.hidden = false;
     } else {
       rBox.innerHTML = reviews.slice(0, limit).map(review).join('');
+      document.querySelectorAll('[data-if-reviews]').forEach(e => e.hidden = false);
       if (empty) empty.hidden = true;
       const count = document.getElementById('reviewCount');
       const rated = reviews.filter(t => t.rating);
@@ -142,7 +143,7 @@
     if (!hasQr && !hasBank) {
       paySec.hidden = true;
       // Links inside sentences become plain text; stand-alone links are hidden
-      document.querySelectorAll('a[href="#pay"]').forEach(a => { if (a.closest('details')) a.replaceWith(document.createTextNode(a.textContent)); else a.hidden = true; });
+      document.querySelectorAll('a[href="pay.html"]').forEach(a => { if (a.closest('details')) a.replaceWith(document.createTextNode(a.textContent)); else a.hidden = true; });
     } else {
       const php = ((data.websitePrices || {}).PHP) || {};
       const usd = ((data.websitePrices || {}).USD) || {};
