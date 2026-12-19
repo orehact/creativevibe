@@ -161,6 +161,13 @@
       const receiptPkg = { starter: 'Starter Page', business: 'Business Site', orders: 'Site + Orders/Bookings', maps: 'Google Maps Setup', update: 'Website update or care plan', care: 'Website update or care plan', pilot: 'Video ad', other: 'Other' };
       const fmt = (n, cur) => (cur === 'USD' ? 'US$' : '₱') + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
       const $ = id => document.getElementById(id);
+      // PayPal.Me for clients abroad; only a paypal.me / paypal.com/paypalme link is used
+      const pp = /^https:\/\/(www\.)?(paypal\.me|paypal\.com\/paypalme)\/[A-Za-z0-9]+$/.test(pay.paypal || '') ? pay.paypal : '';
+      const ppUrl = () => pp + '/' + amount() + 'USD';
+      if (pp) {
+        $('coAbroad').textContent = 'From abroad, you pay in US$ with PayPal. The amount is filled in for you. Prefer Wise? Tell us and we\'ll send a Wise request instead.';
+        $('coAbroadPay').querySelector('.codh').innerHTML = '<b>Finish paying on PayPal</b><span class="small">PayPal opened in a new tab with <span data-amt></span> filled in. Add your payment reference in the note, then come back and send your receipt. Didn\'t open? <a id="ppLink" href="#" target="_blank" rel="noopener">Open PayPal</a></span>';
+      }
       const st = { pkg: 'starter', split: 'first', from: 'PH', method: hasQr ? 'qr' : 'bank' };
 
       // payment reference, e.g. CV-7KQ4M (no look-alike letters)
@@ -231,7 +238,7 @@
           : canSplit ? (st.split === 'full' ? 'Full payment, one time' : st.split === 'first' ? '50% now, 50% before your site goes live' : 'Final 50%, before your site goes live')
           : st.pkg === 'care' ? 'One month, no auto-renewal' : 'One-time payment';
         $('coTerms').textContent = terms;
-        $('coPay').textContent = abroad ? 'Request payment for ' + txt : 'Pay ' + txt;
+        $('coPay').textContent = abroad ? (pp ? 'Pay ' + txt + ' with PayPal' : 'Request payment for ' + txt) : 'Pay ' + txt;
         $('coPay').disabled = !amt;
         co.querySelectorAll('[data-amt]').forEach(e => e.textContent = txt);
         if (!$('coDetail').hidden) showDetail(false);
@@ -264,14 +271,20 @@
         .then(() => { $('coRefCopy').textContent = 'Copied'; setTimeout(() => $('coRefCopy').textContent = 'Copy', 2000); }, () => {});
       $('coFrom').addEventListener('change', e => { st.from = e.target.value; drawPkgs(); update(); });
       $('coOther').addEventListener('input', update);
-      $('coPay').addEventListener('click', () => showDetail(true));
+      $('coPay').addEventListener('click', () => {
+        if (pp && st.from !== 'PH' && amount()) {
+          $('ppLink').href = ppUrl();
+          window.open(ppUrl(), '_blank', 'noopener');
+        }
+        showDetail(true);
+      });
 
       // "I've paid": fill in the receipt form and take the visitor there
       $('coPaid').addEventListener('click', () => {
         const set = (id, v) => { const el = $(id); if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
         const p = current();
         set('rPkg', receiptPkg[p[0]] || 'Other');
-        set('rMethod', st.from !== 'PH' ? '' : st.method === 'qr' ? 'GoTyme' : 'BPI');
+        set('rMethod', st.from !== 'PH' ? (pp ? 'PayPal' : '') : st.method === 'qr' ? 'GoTyme' : 'BPI');
         set('rCur', cur());
         const amt = amount(); if (amt) set('rAmount', String(amt));
         const part = $('coSplitBox').hidden ? '' : st.split === 'first' ? ', first 50%' : st.split === 'second' ? ', second 50%' : ', full payment';

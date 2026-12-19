@@ -72,6 +72,7 @@ window.VIBE_CONTENT = {
     via: "GoTyme Bank · InstaPay QR · scan with GCash, Maya or any bank app",
     bank: "BPI",                  // bank for direct transfers
     accountNumber: "8999092609",            // type your account number between the quotes
+    paypal: "https://paypal.me/elkysite", // PayPal.Me link for clients outside the Philippines (US$); "" hides the PayPal button
     note: ""                      // optional extra line
   },
 
