@@ -337,10 +337,10 @@
     return null;
   })();
   if (book.url && !bookLink) console.warn('content.js booking.url is not a supported https scheduling link; the booking section stays hidden.');
+  if (bookLink) document.querySelectorAll('[data-book]').forEach(el => { el.hidden = false; });
   if (bookSec && bookLink) {
     const title = String(book.title || '').trim() || 'Book a free 15-minute call';
     bookSec.hidden = false;
-    document.querySelectorAll('[data-book]').forEach(el => { el.hidden = false; });
     document.getElementById('bookTitle').textContent = title;
     const note = document.getElementById('bookNote');
     note.textContent = book.note || '';
