@@ -8,14 +8,20 @@
 <meta name="claude:search" content="Home page of Creative Vibe, a studio that builds done-for-you websites for small businesses worldwide. Visitors request a free one-page preview, compare three one-time packages shown in pesos or US dollars, and read how hosting and the domain stay in the client's name. White pages, dark glowing hero, blue pill buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261218b">
+<link rel="stylesheet" href="styles.css?v=20261219a">
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><span class="mark"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></span>Creative Vibe</a>
+    <a class="logo" href="#top"><img class="logoimg" src="logo.png" width="437" height="120" alt="Creative Vibe"></a>
     <div class="links">
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -617,7 +623,7 @@
   <div class="wrap">
     <div class="fcols">
       <div>
-        <a class="logo" href="#top" style="color:var(--ink);padding:0 0 10px"><span class="mark"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#fff"/></svg></span>Creative Vibe</a>
+        <a class="logo" href="#top" style="color:var(--ink);padding:0 0 10px"><img class="logoimg" src="logo.png" width="437" height="120" alt="Creative Vibe"></a>
         <p class="small">Websites for small businesses, worldwide.</p>
       </div>
       <div><h2>Services</h2><a href="#pricing">Starter Page</a><a href="#pricing">Business Site</a><a href="#pricing">Site + Orders/Bookings</a><a href="#pricing">Google Maps Setup</a><a href="#video">Video ads</a></div>
@@ -628,9 +634,9 @@
   </div>
 </footer>
 
-<script src="content.js?v=20261218b"></script>
-<script src="render.js?v=20261218b"></script>
-<script src="forms.js?v=20261218b"></script>
+<script src="content.js?v=20261219a"></script>
+<script src="render.js?v=20261219a"></script>
+<script src="forms.js?v=20261219a"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

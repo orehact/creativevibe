@@ -343,3 +343,7 @@ input[type="file"]{padding:9px 10px}
 .receipt form{margin-top:14px}
 @media(max-width:520px){.fsend .btn{width:100%}.factions .btn{flex:1 1 100%}}
 .h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+/* logo image (2026-12-19) */
+.logo .logoimg{height:40px;width:auto;display:block}
+footer .logo .logoimg{height:36px}
+@media(max-width:400px){.logo .logoimg{height:32px}}
