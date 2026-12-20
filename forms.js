@@ -9,7 +9,7 @@
   const API = String((C.api || {}).base || '').trim().replace(/\/+$/, '');
   // https only, except a local test server on this computer.
   const apiOk = /^https:\/\/[a-z0-9.-]+(:\d+)?(\/[^\s?#]*)?$/i.test(API) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(API);
-  const CONTACT = 'Please email royal1litre@gmail.com or message 0936 840 4498.';
+  const CONTACT = 'Please email hello@creativevibe.cc or message 0936 840 4498.';
   const SETUP = 'Our form is being set up. ' + CONTACT;
   const MAX = 2 * 1024 * 1024;
   const one = (v, max) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, max);
