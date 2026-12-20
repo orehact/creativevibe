@@ -137,3 +137,11 @@ The video samples ("Our work"), before/after demo, video quote builder, rate car
 ## Putting the site online
 
 The site is on GitHub Pages (repo `orehact/creativevibe`). Uploads happen only after the founder says yes. Never upload `index-v1-red.html` or `index-v2-video.html`.
+
+## Launch pricing (first 10 clients)
+
+Open `content.js` and find `launch:`.
+
+- After each **paid** client, lower `spotsLeft` by 1 (for example `10` → `9`). The hero badge, the Pricing banner and the FAQ update by themselves.
+- When `spotsLeft` is `0`, the launch banner, badge and launch FAQ items hide by themselves. Then update `websitePrices` to your standard prices.
+- To show your after-launch prices in the banner, fill in `nextPrices` (an example is in the comment above it). Leave it `null` to show "Prices go up after that." with no numbers.

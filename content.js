@@ -54,6 +54,19 @@ window.VIBE_CONTENT = {
     }
   },
 
+  launch: {
+    // LAUNCH PRICING (first clients). Shows the "Launch pricing" banner, the hero badge
+    // and the spots count. Update spotsLeft BY HAND after each PAID client. Keep it true.
+    // When spotsLeft reaches 0, the launch banner and badge hide by themselves.
+    spotsTotal: 10,
+    spotsLeft: 10,
+    // Prices AFTER launch. FOUNDER DECISION ONLY. Leave null to show the short banner
+    // ("Prices go up after that.") with no numbers. To show the numbers, fill both, e.g.
+    //   nextPrices: { PHP: { starter: 7999, business: 12999, orders: 18999 },
+    //                 USD: { starter: 199, business: 329, orders: 499 } },
+    nextPrices: null
+  },
+
   pilot: {
     // FOUNDER DECISION ONLY. Video add-on, ₱ only. Never move endsAt to "extend" the offer
     // unless the price change itself has really been moved.

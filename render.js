@@ -52,6 +52,34 @@
     }
   }
 
+  // Launch pricing (content.js → launch). [data-launch] blocks show while spotsLeft > 0.
+  // [data-launch-left] / [data-launch-total] get the counts. [data-launch-next] gets the
+  // after-launch prices in the visitor's currency, and shows only when nextPrices is filled in.
+  // [data-launch-short] shows instead when nextPrices is empty.
+  {
+    const l = data.launch || {};
+    const total = Math.max(0, l.spotsTotal | 0);
+    const left = Math.max(0, Math.min(total, l.spotsLeft | 0));
+    const on = total > 0 && left > 0;
+    document.querySelectorAll('[data-launch]').forEach(el => { el.hidden = !on; });
+    document.querySelectorAll('[data-launch-off]').forEach(el => { el.hidden = on; });
+    document.querySelectorAll('[data-launch-left]').forEach(el => { el.textContent = left; });
+    document.querySelectorAll('[data-launch-total]').forEach(el => { el.textContent = total; });
+    const np = l.nextPrices;
+    const cur = (window.vibeCurrency && window.vibeCurrency()) || 'PHP';
+    const sign = cur === 'USD' ? 'US$' : '₱';
+    const p = np && np[cur];
+    const hasNext = !!(p && +p.starter > 0 && +p.business > 0 && +p.orders > 0);
+    if (hasNext) {
+      const f = n => sign + Math.round(n).toLocaleString('en-US');
+      document.querySelectorAll('[data-launch-next]').forEach(el => {
+        el.textContent = `${f(p.starter)} / ${f(p.business)} / ${f(p.orders)}`;
+      });
+    }
+    document.querySelectorAll('[data-launch-has-next]').forEach(el => { el.hidden = !hasNext; });
+    document.querySelectorAll('[data-launch-short]').forEach(el => { el.hidden = hasNext; });
+  }
+
   // Pilot Ad price, video add-on, ₱ only (content.js → pilot). One fixed end time for every visitor:
   // nothing is stored per visitor. Before endsAt: [data-pilot-price] shows price and the deadline
   // lines [data-pilot-before] show. From endsAt: nextPrice everywhere, [data-pilot-before] hides,

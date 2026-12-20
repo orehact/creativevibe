@@ -412,3 +412,8 @@ footer .logo .logoimg{height:36px}
   .cosplit .coopt:nth-child(odd):last-child{grid-column:1/-1}
   .paypage .receipt{margin-top:20px}
 }
+
+/* Launch pricing (content.js → launch) */
+.chip[hidden],.launchbar[hidden],.launchnote[hidden]{display:none}
+.launchbar{display:inline-block;margin:22px auto 0;padding:12px 20px;border-radius:16px;font-size:16px;line-height:1.5;background:rgba(79,108,255,.12);border:1px solid rgba(79,108,255,.45);max-width:720px}
+.launchnote{margin-top:16px;text-align:center}

@@ -15,7 +15,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0b0d15">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261220e">
+<link rel="stylesheet" href="styles.css?v=20261220L">
 <link rel="stylesheet" href="v2.css?v=20261220g">
 </head>
 <body>
@@ -38,7 +38,8 @@
 
 <header class="hero band" id="top">
   <div class="wrap">
-    <span class="chip hchip">Websites for small businesses, worldwide</span>
+    <span class="chip hchip" data-launch><i></i><span>Launch pricing · <span data-launch-left>10</span> of <span data-launch-total>10</span> spots left</span></span>
+    <span class="chip hchip" data-launch-off hidden>Websites for small businesses, worldwide</span>
     <h1>Your business deserves a website. See it before you pay.</h1>
     <p class="lead">We build a simple, professional website for your small business, show it to you free before you pay, then launch it on your own domain. No app to learn, no monthly fee required.</p>
     <div class="cta">
@@ -157,9 +158,10 @@
 
 <section class="band center" id="pricing">
   <div class="wrap">
-    <div class="eyebrow">Pricing</div>
+    <div class="eyebrow"><span data-launch>Launch pricing</span><span data-launch-off hidden>Pricing</span></div>
     <h2>Simple prices. Pay once for the build.</h2>
     <p class="lead">One payment. Your own website, in your name. No monthly fee required.</p>
+    <p class="launchbar" data-launch>🚀 <b>Launch pricing for our first <span data-launch-total>10</span> clients:</b> <span data-launch-left>10</span> of <span data-launch-total>10</span> spots left. <span data-launch-short>Prices go up after that.</span><span data-launch-has-next hidden>After that, prices go up to <span data-launch-next></span>.</span></p>
 
 
     <div class="plans">
@@ -213,6 +215,7 @@
         <a class="btn blue" href="#preview" data-pkg="Site + Orders/Bookings">Get a free preview</a>
       </div>
     </div>
+    <p class="small launchnote" data-launch>Launch clients keep their launch rate on future add-ons and the care plan.</p>
 
     <div class="card mapsc">
       <div>
@@ -312,8 +315,8 @@
     <p class="lead" id="reviewCount"></p>
     <div class="revs" id="reviews" data-limit="3"></div>
     <div class="empty" id="noReviews" hidden>
-      <h3 class="h3">Our first reviews are on the way</h3>
-      <p class="small" style="font-size:16px">Our website service is new, so we don't have website reviews yet, and we won't show made-up ones. Every review here will come from a real client, shared with their permission.</p>
+      <h3 class="h3">Be one of our first clients</h3>
+      <p class="small" style="font-size:16px">We're new, so you won't find made-up reviews here. Every review on this page will come from a real client, shared with their permission. <span data-launch>Launch clients get our lowest prices, and their site may be featured here.</span></p>
       <div class="cta"><a class="btn blue" href="#preview">Get a free website preview</a><a class="btn" href="testimonials.html#share">Worked with us? Leave a review</a></div>
     </div>
     <div class="cta" data-if-reviews hidden style="margin-top:32px"><a class="btn" href="testimonials.html">Read all reviews</a></div>
@@ -450,6 +453,10 @@
       <div class="eyebrow">FAQ</div>
       <h2>Questions</h2>
     </div>
+    <details data-launch><summary>Why are your prices lower right now?</summary><p>We're new, and we'd rather earn trust with real work than with promises. Our first <span data-launch-total>10</span> clients get launch pricing. In return, we ask to show your finished site as a sample (only with your permission) and for an honest review after launch.</p></details>
+    <details data-launch><summary>Do I have to let you show my site or leave a review?</summary><p>No. It's a request, not a condition. You still get launch pricing either way.</p></details>
+    <details><summary>Will my price go up later?</summary><p>No. What you pay for your build is final. Launch clients also keep their launch rate on future add-ons and the optional care plan.</p></details>
+    <details data-launch><summary>What happens when the launch spots are gone?</summary><p>New clients pay standard pricing. If you've already asked for a free preview, we'll honor launch pricing for 14 days from the day we send it.</p></details>
     <details><summary>Do I own my website?</summary><p>Yes. Your domain is registered in your name, your site runs in your own hosting account, and you get all the logins. If you stop working with us, you keep everything.</p></details>
     <details><summary>Is there a monthly fee?</summary><p>No monthly fee is required. You pay once for the build. The only yearly cost is your domain, about <span data-wp="domain">₱700 / US$12</span> a year for a .com, which you pay directly in your own name. Updates and the care plan are optional.</p></details>
     <details><summary>What if I don't like the preview?</summary><p>Just tell us, or don't reply. You pay nothing, and we delete the preview and your details after 14 days.</p></details>
@@ -489,8 +496,8 @@
   </div>
 </footer>
 
-<script src="content.js?v=20261220e"></script>
-<script src="render.js?v=20261220e"></script>
+<script src="content.js?v=20261220L"></script>
+<script src="render.js?v=20261220L"></script>
 <script src="forms.js?v=20261220e"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
