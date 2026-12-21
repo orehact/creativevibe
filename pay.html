@@ -15,14 +15,16 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261220L">
+<link rel="stylesheet" href="styles.css?v=20261221a">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="index.html"><img class="logoimg" src="logo.png" width="437" height="120" alt="Creative Vibe"></a>
-    <div class="links">
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="links" id="navlinks">
       <a href="index.html#how">How it works</a>
       <a href="index.html#pricing">Pricing</a>
       <a href="index.html#why">Why us</a>
@@ -34,6 +36,8 @@
     <a class="btn blue" href="index.html#preview">Free preview</a>
   </div>
 </nav>
+
+<main id="main">
 
 <header class="hero band page-hero">
   <div class="wrap">
@@ -47,7 +51,7 @@
   <div class="wrap">
     <div class="pay">
       <div class="card coinfo">
-        <h3>How it works</h3>
+        <h2 class="h3">How it works</h2>
         <ol class="paysteps">
           <li><b>Get your confirmed price.</b> Like your <a href="index.html#preview">free preview</a>? We confirm your package, the price and whether you pay in full or 50% to start and 50% before going live.</li>
           <li><b>Check out.</b> Pick your package in the checkout, then pay the exact amount by QR or bank transfer from your own app.</li>
@@ -58,7 +62,7 @@
       </div>
 
       <div class="card checkout" id="checkout" aria-labelledby="coTitle">
-        <h3 id="coTitle">Checkout</h3>
+        <h2 class="h3" id="coTitle">Checkout</h2>
         <p class="small cosub">Pick your package and how you'll pay.</p>
 
         <fieldset class="cof">
@@ -136,7 +140,7 @@
 
       <div class="card receipt" id="receipt">
         <span class="tag">Step 3</span>
-        <h3>Send your receipt</h3>
+        <h2 class="h3">Send your receipt</h2>
         <p class="small">Takes a minute. We check it and confirm your payment by email or message.</p>
         <form id="rForm" class="vform" novalidate autocomplete="on">
           <p class="fsetup" data-setup hidden>Our form is being set up. Please email <a href="mailto:hello@creativevibe.cc">hello@creativevibe.cc</a> or message <a href="tel:+639368404498">0936 840 4498</a> with your receipt.</p>
@@ -219,7 +223,7 @@
           </div>
         </form>
         <div class="done" data-done hidden tabindex="-1">
-          <h3>We got it.</h3>
+          <h2 class="h3">We got it.</h2>
           <p>Reference: <b data-ref></b></p>
           <p class="small">We'll check your payment and confirm by email or message. Keep the reference in case you contact us.</p>
           <button class="btn" type="button" data-again>Send another receipt</button>
@@ -227,6 +231,8 @@
       </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -244,7 +250,7 @@
 </footer>
 
 <script src="content.js?v=20261220L"></script>
-<script src="render.js?v=20261220L"></script>
+<script src="render.js?v=20261221a"></script>
 <script src="forms.js?v=20261220m"></script>
 </body>
 </html>

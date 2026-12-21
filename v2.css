@@ -34,3 +34,5 @@
 .v2-meta p{margin:0 0 14px;color:var(--soft);font-size:15px}
 .v2-meta a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;color:#a9bdff;font-weight:600;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.v2-project{transition:none}.v2-project:hover{transform:none}}
+
+::placeholder{color:#99a1b8;opacity:1}

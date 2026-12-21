@@ -392,3 +392,13 @@
     }
   }
 }
+
+/* Phone menu */
+(() => {
+  const btn = document.querySelector('.menubtn'), links = document.getElementById('navlinks');
+  if (!btn || !links) return;
+  const set = open => { links.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => { if (!btn.contains(e.target) && (e.target.closest('#navlinks a') || !links.contains(e.target))) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+})();

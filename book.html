@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a free call | Creative Vibe</title>
 <meta name="description" content="Book a free 15-minute video call with Creative Vibe about a website for your small business. No obligation.">
+<link rel="canonical" href="https://creativevibe.cc/book">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Creative Vibe">
+<meta property="og:title" content="Book a free call | Creative Vibe">
+<meta property="og:description" content="Book a free 15-minute video call with Creative Vibe about a website for your small business. No obligation.">
+<meta property="og:url" content="https://creativevibe.cc/book">
+<meta property="og:image" content="https://creativevibe.cc/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Creative Vibe: your business deserves a website, see it before you pay">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -14,14 +25,16 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261220L">
+<link rel="stylesheet" href="styles.css?v=20261221a">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="index.html"><img class="logoimg" src="logo.png" width="437" height="120" alt="Creative Vibe"></a>
-    <div class="links">
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="links" id="navlinks">
       <a href="index.html#how">How it works</a>
       <a href="index.html#pricing">Pricing</a>
       <a href="index.html#why">Why us</a>
@@ -33,6 +46,8 @@
     <a class="btn blue" href="index.html#preview">Free preview</a>
   </div>
 </nav>
+
+<main id="main">
 
 <header class="hero band page-hero">
   <div class="wrap">
@@ -46,14 +61,14 @@
   <div class="wrap">
     <div class="bkgrid">
       <div class="card bkinfo">
-        <h3>What we'll talk about</h3>
+        <h2 class="h3">What we'll talk about</h2>
         <ul class="ticks">
           <li>Your business and where your customers find you</li>
           <li>What you want your website to do</li>
           <li>Which fits best: Starter Page, Business Site or Site + Orders/Bookings</li>
           <li>Timeline, price and next steps</li>
         </ul>
-        <h3>Good to have ready</h3>
+        <h2 class="h3">Good to have ready</h2>
         <ul class="ticks">
           <li>Your Facebook Page or Google Maps link</li>
           <li>A few photos of your products or place</li>
@@ -68,6 +83,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -85,6 +102,6 @@
 </footer>
 
 <script src="content.js?v=20261220L"></script>
-<script src="render.js?v=20261220L"></script>
+<script src="render.js?v=20261221a"></script>
 </body>
 </html>
